@@ -1,27 +1,17 @@
-import React, {
-  useMemo,
-  useContext,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import React, { useMemo, useContext, useCallback, useEffect, useState } from "react";
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
 import type { TFunction } from "react-i18next";
 import { getTimeZone } from "react-native-localize";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSelector } from "react-redux";
-import {
-  DEFAULT_LANGUAGE_LOCALE,
-  getDefaultLanguageLocale,
-  locales,
-} from "../languages";
+import { DEFAULT_LANGUAGE_LOCALE, getDefaultLanguageLocale, locales } from "../languages";
 import { languageSelector } from "../reducers/settings";
 
 try {
   if ("__setDefaultTimeZone" in Intl.DateTimeFormat) {
     /** https://formatjs.io/docs/polyfills/intl-datetimeformat/#default-timezone */
-    // eslint-disable-next-line no-underscore-dangle
+
     (
       Intl.DateTimeFormat as typeof Intl.DateTimeFormat & {
         __setDefaultTimeZone(_: string): void;
@@ -78,9 +68,7 @@ export default function LocaleProvider({ children }: Props) {
     }),
     [language],
   );
-  return (
-    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
-  );
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 export function useLocale() {
   return useContext(LocaleContext);
@@ -92,10 +80,7 @@ export async function hasAnsweredLanguageAvailable() {
   return memory === lastAskedLanguageAvailable;
 }
 export async function answerLanguageAvailable() {
-  return AsyncStorage.setItem(
-    "hasAnsweredLanguageAvailable",
-    lastAskedLanguageAvailable,
-  );
+  return AsyncStorage.setItem("hasAnsweredLanguageAvailable", lastAskedLanguageAvailable);
 }
 export const useLanguageAvailableChecked = () => {
   const [checked, setChecked] = useState(true);

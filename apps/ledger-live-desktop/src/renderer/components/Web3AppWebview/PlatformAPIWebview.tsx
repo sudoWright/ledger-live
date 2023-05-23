@@ -1,5 +1,3 @@
-/* eslint-disable react/prop-types */
-
 import * as remote from "@electron/remote";
 import { JSONRPCRequest } from "json-rpc-2.0";
 import React, { forwardRef, useCallback, useEffect, useMemo, useState } from "react";
@@ -365,6 +363,7 @@ export const PlatformAPIWebview = forwardRef<WebviewAPI, WebviewProps>(
       };
     }, [widgetLoaded]);
 
+    /* eslint-disable react/no-unknown-property */
     return (
       <>
         <webview
@@ -394,6 +393,7 @@ export const PlatformAPIWebview = forwardRef<WebviewAPI, WebviewProps>(
         ) : null}
       </>
     );
+    /* eslint-enable react/no-unknown-property */
   },
 );
 

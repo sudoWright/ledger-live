@@ -17,8 +17,7 @@ export const useUpdateFirmware = ({
   updateState: UpdateFirmwareActionState;
   triggerUpdate?: () => void;
 } => {
-  const [updateState, setUpdateState] =
-    useState<UpdateFirmwareActionState>(initialState);
+  const [updateState, setUpdateState] = useState<UpdateFirmwareActionState>(initialState);
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {

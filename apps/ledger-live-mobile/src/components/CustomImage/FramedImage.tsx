@@ -71,10 +71,7 @@ export const previewConfig: FrameConfig = {
   resizeMode: "cover",
 };
 
-function scaleFrameConfig(
-  frameConfig: FrameConfig,
-  scale: number,
-): FrameConfig {
+function scaleFrameConfig(frameConfig: FrameConfig, scale: number): FrameConfig {
   const { backgroundSource, resizeMode, ...rest } = frameConfig;
   return {
     backgroundSource,
@@ -171,9 +168,7 @@ const FramedImage: React.FC<Props> = ({
             />
           ) : null}
         </AbsoluteInnerImageContainer>
-        <Flex style={{ height: innerHeight, width: innerWidth }}>
-          {children}
-        </Flex>
+        <Flex style={{ height: innerHeight, width: innerWidth }}>{children}</Flex>
       </ForceTheme>
     </Container>
   );
@@ -189,12 +184,9 @@ const initialState = {
   source: undefined,
 };
 
-export const ImageSourceContext =
-  React.createContext<SourceContext>(initialState);
+export const ImageSourceContext = React.createContext<SourceContext>(initialState);
 
-export const FramedImageWithContext: React.FC<
-  Omit<Props, "source">
-> = props => {
+export const FramedImageWithContext: React.FC<Omit<Props, "source">> = props => {
   const { source } = useContext(ImageSourceContext);
   return <FramedImage {...props} source={source} />;
 };

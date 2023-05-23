@@ -12,7 +12,7 @@ export const connectionStatus = Object.freeze({
   SUCCESS: "success",
   FAILURE: "failure",
 });
-export type ConnectionStatus = typeof connectionStatus[keyof typeof connectionStatus];
+export type ConnectionStatus = (typeof connectionStatus)[keyof typeof connectionStatus];
 export const CheckWrapper: ThemedComponent<{
   size?: number;
 }> = styled.div`

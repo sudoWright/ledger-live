@@ -19,10 +19,7 @@ import DeviceLight from "../../images/illustration/Light/_FamilyPackX.png";
 import { TrackScreen, updateIdentify, track } from "../../analytics";
 import QueuedDrawer from "../../components/QueuedDrawer";
 
-type UiDrawerStatus =
-  | "none"
-  | "language-selection"
-  | "firmware-language-update";
+type UiDrawerStatus = "none" | "language-selection" | "firmware-language-update";
 
 type LanguageSelectStatus =
   | "unrequested"
@@ -139,12 +136,7 @@ const LanguageSelect = ({ device, productName }: Props) => {
         isRequestingToBeOpened={nextDrawerToDisplay === "language-selection"}
         onClose={handleLanguageSelectOnClose}
       >
-        <Flex
-          mb={4}
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="space-between"
-        >
+        <Flex mb={4} flexDirection="row" alignItems="center" justifyContent="space-between">
           <Flex flex={1} />
           <Text variant="h5" fontWeight="semiBold" justifyContent="center">
             {t("syncOnboarding.languageSelect.title")}
@@ -155,10 +147,7 @@ const LanguageSelect = ({ device, productName }: Props) => {
         </Flex>
         <ScrollViewContainer>
           <Flex>
-            <SelectableList
-              currentValue={currentLocale}
-              onChange={handleLanguageSelectOnChange}
-            >
+            <SelectableList currentValue={currentLocale} onChange={handleLanguageSelectOnChange}>
               {supportedLocales.map((locale, index: number) => (
                 <SelectableList.Element key={index + locale} value={locale}>
                   {languages[locale]}
@@ -170,18 +159,12 @@ const LanguageSelect = ({ device, productName }: Props) => {
       </QueuedDrawer>
       <QueuedDrawer
         preventBackdropClick
-        isRequestingToBeOpened={
-          nextDrawerToDisplay === "firmware-language-update"
-        }
+        isRequestingToBeOpened={nextDrawerToDisplay === "firmware-language-update"}
         onClose={handleFirmwareLanguageCancel}
       >
         <TrackScreen category="Change Stax language" />
         <Flex alignItems="center" justifyContent="center">
-          <Illustration
-            lightSource={DeviceLight}
-            darkSource={DeviceDark}
-            size={200}
-          />
+          <Illustration lightSource={DeviceLight} darkSource={DeviceDark} size={200} />
         </Flex>
         <Text variant="h4" fontWeight="semiBold" mb={4}>
           {t("syncOnboarding.firmwareLanguageUpdateDrawer.title", {

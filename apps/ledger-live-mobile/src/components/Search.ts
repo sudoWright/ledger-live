@@ -24,7 +24,6 @@ class Search<T> extends PureComponent<Props<T>, State<T>> {
     results: [],
   };
 
-  // eslint-disable-next-line camelcase
   UNSAFE_componentWillMount() {
     this.initFuse(this.props);
   }

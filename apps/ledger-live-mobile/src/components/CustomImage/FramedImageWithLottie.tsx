@@ -22,33 +22,20 @@ export type Props = {
   loadingProgress?: FramedImageProps["loadingProgress"];
 };
 
-const FramedImageWithLottie: React.FC<Props> = ({
-  source,
-  lottieSource,
-  loadingProgress,
-}) => {
+const FramedImageWithLottie: React.FC<Props> = ({ source, lottieSource, loadingProgress }) => {
   return (
     <FramedImage
       frameConfig={transferLottieConfig}
       source={source}
       loadingProgress={loadingProgress}
-      background={
-        <AnimatedLottieView
-          autoPlay
-          loop
-          style={lottiesStyle}
-          source={lottieSource}
-        />
-      }
+      background={<AnimatedLottieView autoPlay loop style={lottiesStyle} source={lottieSource} />}
     />
   );
 };
 
 export default FramedImageWithLottie;
 
-export const FramedImageWithLottieWithContext: React.FC<
-  Omit<Props, "source">
-> = props => {
+export const FramedImageWithLottieWithContext: React.FC<Omit<Props, "source">> = props => {
   const { source } = useContext(ImageSourceContext);
   return <FramedImageWithLottie {...props} source={source} />;
 };

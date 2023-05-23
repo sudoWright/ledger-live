@@ -89,12 +89,7 @@ const GenericErrorView = ({
       ) : null}
       {withDescription ? (
         <>
-          <Text
-            variant={"bodyLineHeight"}
-            color="neutral.c80"
-            textAlign="center"
-            numberOfLines={6}
-          >
+          <Text variant={"bodyLineHeight"} color="neutral.c80" textAlign="center" numberOfLines={6}>
             <TranslatedError error={error} field="description" />
           </Text>
           {withHelp ? <SupportLinkError error={error} /> : null}

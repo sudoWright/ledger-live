@@ -1,1 +1,3 @@
-export type CurrencyConfigCommon = {};
+export type CurrencyConfigCommon = {
+  // TODO: fill types
+};

@@ -65,26 +65,25 @@ class AuthPass extends PureComponent<Props, State> {
   }
 
   componentDidMount() {
+    // TODO: SWITCH TO A CLASS PROPERTY (instead of using this.state.mounted it could be this.mounted)
+    /* eslint-disable-next-line */
     this.state.mounted = true;
     this.auth();
     AppState.addEventListener("change", this.handleAppStateChange);
   }
 
   componentWillUnmount() {
+    // TODO: SWITCH TO A CLASS PROPERTY (instead of using this.state.mounted it could be this.mounted)
+    /* eslint-disable-next-line */
     this.state.mounted = false;
   }
 
   // The state lifecycle differs between iOS and Android. This is to prevent FaceId from triggering an inactive state and looping.
   checkAppStateChange = (appState: string) =>
-    Platform.OS === "ios"
-      ? appState === "background"
-      : appState.match(/inactive|background/);
+    Platform.OS === "ios" ? appState === "background" : appState.match(/inactive|background/);
 
   handleAppStateChange = (nextAppState: string) => {
-    if (
-      this.checkAppStateChange(this.state.appState) &&
-      nextAppState === "active"
-    ) {
+    if (this.checkAppStateChange(this.state.appState) && nextAppState === "active") {
       this.lock();
     }
 
@@ -98,13 +97,7 @@ class AuthPass extends PureComponent<Props, State> {
     const { privacy } = this.props;
     const { isLocked, authModalOpen } = this.state;
 
-    if (
-      isLocked &&
-      privacy &&
-      privacy.biometricsEnabled &&
-      !authModalOpen &&
-      this.state.mounted
-    ) {
+    if (isLocked && privacy && privacy.biometricsEnabled && !authModalOpen && this.state.mounted) {
       this.setState({
         authModalOpen: true,
       });

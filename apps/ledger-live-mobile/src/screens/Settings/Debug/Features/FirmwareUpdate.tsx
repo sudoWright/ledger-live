@@ -5,17 +5,13 @@ import { useNavigation } from "@react-navigation/native";
 import { Device } from "@ledgerhq/live-common/hw/actions/types";
 import { useUpdateFirmware } from "@ledgerhq/live-common/deviceSDK/hooks/useUpdateFirmware";
 import NavigationScrollView from "../../../../components/NavigationScrollView";
-import SelectDevice, {
-  SetHeaderOptionsRequest,
-} from "../../../../components/SelectDevice2";
+import SelectDevice, { SetHeaderOptionsRequest } from "../../../../components/SelectDevice2";
 import { ReactNavigationHeaderOptions } from "../../../../components/RootNavigator/types/helpers";
 import { NavigationHeaderBackButton } from "../../../../components/NavigationHeaderBackButton";
 
 // Defines here some of the header options for this screen to be able to reset back to them.
 // Showing an example of setting a translated title here.
-export const debugFirmwareUpdateHeaderOptions = (
-  t: TFunction,
-): ReactNavigationHeaderOptions => ({
+export const debugFirmwareUpdateHeaderOptions = (t: TFunction): ReactNavigationHeaderOptions => ({
   headerShown: true,
   title: t("settings.debug.features.firmwareUpdate.headerTitle"),
   headerRight: () => null,
@@ -57,12 +53,7 @@ export default function DebugFirmwareUpdate() {
       {device ? (
         <NavigationScrollView>
           <Flex flex={1} p={16}>
-            <Button
-              type="main"
-              my={4}
-              onPress={triggerUpdate}
-              disabled={!triggerUpdate}
-            >
+            <Button type="main" my={4} onPress={triggerUpdate} disabled={!triggerUpdate}>
               Trigger Update
             </Button>
             <Text variant="h1">Update State:</Text>
@@ -71,9 +62,7 @@ export default function DebugFirmwareUpdate() {
             <Text variant="h4">Progress:</Text>
             <Text variant="paragraph">{updateState.progress}</Text>
             <Text variant="h4">Locked device:</Text>
-            <Text variant="paragraph">
-              {updateState.lockedDevice.toString()}
-            </Text>
+            <Text variant="paragraph">{updateState.lockedDevice.toString()}</Text>
             <Text variant="h4">Error:</Text>
             <Text variant="paragraph">{JSON.stringify(updateState.error)}</Text>
           </Flex>

@@ -18,35 +18,23 @@ import {
   hasCompletedOnboardingSelector,
   lastConnectedDeviceSelector,
 } from "../reducers/settings";
-import {
-  getWiredDeviceSelector,
-  hasConnectedDeviceSelector,
-} from "../reducers/appstate";
+import { getWiredDeviceSelector, hasConnectedDeviceSelector } from "../reducers/appstate";
 import Button from "./Button";
 import QueuedDrawer from "./QueuedDrawer";
 
-const FirmwareUpdateBanner = ({
-  containerProps,
-}: {
-  containerProps?: FlexBoxProps;
-}) => {
-  const lastSeenDevice: DeviceModelInfo | null | undefined = useSelector(
-    lastSeenDeviceSelector,
-  );
+const FirmwareUpdateBanner = ({ containerProps }: { containerProps?: FlexBoxProps }) => {
+  const lastSeenDevice: DeviceModelInfo | null | undefined = useSelector(lastSeenDeviceSelector);
   const wiredDevice = useSelector(getWiredDeviceSelector);
   const lastConnectedDevice = useSelector(lastConnectedDeviceSelector);
   const hasConnectedDevice = useSelector(hasConnectedDeviceSelector);
-  const hasCompletedOnboarding: boolean = useSelector(
-    hasCompletedOnboardingSelector,
-  );
+  const hasCompletedOnboarding: boolean = useSelector(hasCompletedOnboardingSelector);
 
   const [showDrawer, setShowDrawer] = useState<boolean>(false);
 
   const { t } = useTranslation();
 
   const route = useRoute();
-  const navigation =
-    useNavigation<StackNavigationProp<Record<string, object | undefined>>>();
+  const navigation = useNavigation<StackNavigationProp<Record<string, object | undefined>>>();
 
   const onExperimentalFirmwareUpdate = useCallback(() => {
     // if we're already in the manager page, only update the params
@@ -76,15 +64,10 @@ const FirmwareUpdateBanner = ({
   const usbFwUpdateFeatureFlag = useFeature("llmUsbFirmwareUpdate");
   const isUsbFwVersionUpdateSupported =
     lastSeenDevice &&
-    isFirmwareUpdateVersionSupported(
-      lastSeenDevice.deviceInfo,
-      lastSeenDevice.modelId,
-    );
+    isFirmwareUpdateVersionSupported(lastSeenDevice.deviceInfo, lastSeenDevice.modelId);
 
   const usbFwUpdateActivated =
-    usbFwUpdateFeatureFlag?.enabled &&
-    Platform.OS === "android" &&
-    isUsbFwVersionUpdateSupported;
+    usbFwUpdateFeatureFlag?.enabled && Platform.OS === "android" && isUsbFwVersionUpdateSupported;
 
   const fwUpdateActivatedButNotWired = usbFwUpdateActivated && !wiredDevice;
 
@@ -106,11 +89,7 @@ const FirmwareUpdateBanner = ({
           event="FirmwareUpdateBannerClick"
           type="color"
           title={t("FirmwareUpdate.update")}
-          onPress={
-            usbFwUpdateActivated && wiredDevice
-              ? onExperimentalFirmwareUpdate
-              : onPress
-          }
+          onPress={usbFwUpdateActivated && wiredDevice ? onExperimentalFirmwareUpdate : onPress}
           outline={false}
         />
       </Alert>
@@ -133,11 +112,7 @@ const FirmwareUpdateBanner = ({
         }
         noCloseButton
       >
-        <Button
-          type="primary"
-          title={t("common.close")}
-          onPress={onCloseDrawer}
-        />
+        <Button type="primary" title={t("common.close")} onPress={onCloseDrawer} />
       </QueuedDrawer>
     </Flex>
   ) : null;

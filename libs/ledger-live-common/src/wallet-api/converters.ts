@@ -16,13 +16,12 @@ import { Families } from "@ledgerhq/wallet-api-core";
 const NAMESPACE = "c3c78073-6844-409e-9e75-171ab4c7f9a2";
 const uuidToAccountId = new Map<string, string>();
 
-export const getAccountIdFromWalletAccountId = (
-  walletAccountId: string
-): string | undefined => uuidToAccountId.get(walletAccountId);
+export const getAccountIdFromWalletAccountId = (walletAccountId: string): string | undefined =>
+  uuidToAccountId.get(walletAccountId);
 
 export function accountToWalletAPIAccount(
   account: AccountLike,
-  parentAccount?: Account
+  parentAccount?: Account,
 ): WalletAPIAccount {
   const walletApiId = uuidv5(account.id, NAMESPACE);
   uuidToAccountId.set(walletApiId, account.id);
@@ -65,7 +64,7 @@ export function accountToWalletAPIAccount(
 }
 
 export function currencyToWalletAPICurrency(
-  currency: WalletAPISupportedCurrency
+  currency: WalletAPISupportedCurrency,
 ): WalletAPICurrency {
   if (currency.type === "TokenCurrency") {
     return {
@@ -95,7 +94,7 @@ export function currencyToWalletAPICurrency(
 export const getWalletAPITransactionSignFlowInfos: GetWalletAPITransactionSignFlowInfos<
   WalletAPITransaction,
   Transaction
-> = (tx) => {
+> = tx => {
   const family = byFamily[tx.family];
 
   if (family) {

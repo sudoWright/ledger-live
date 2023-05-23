@@ -95,9 +95,11 @@ function SolanaValidatorRow({ validator, active, onClick, unit, currency, disabl
     ></StyledValidatorRow>
   );
 }
-const StyledValidatorRow: ThemedComponent<ValidatorRowProps & {
-  disableHover: boolean;
-}> = styled(ValidatorRow)`
+const StyledValidatorRow: ThemedComponent<
+  ValidatorRowProps & {
+    disableHover: boolean;
+  }
+> = styled(ValidatorRow)`
   border-color: transparent;
   margin-bottom: 0;
   ${p => (p.disableHover ? "&:hover { border-color: transparent; }" : "")}

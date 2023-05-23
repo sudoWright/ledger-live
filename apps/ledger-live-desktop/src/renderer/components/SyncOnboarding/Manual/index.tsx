@@ -12,7 +12,7 @@ import {
   fromSeedPhraseTypeToNbOfSeedWords,
 } from "@ledgerhq/live-common/hw/extractOnboardingState";
 import { useFeature } from "@ledgerhq/live-common/featureFlags/index";
-import { usePostOnboardingPath } from "@ledgerhq/live-common/hooks/recoverFeatueFlag";
+import { usePostOnboardingPath } from "@ledgerhq/live-common/hooks/recoverFeatureFlag";
 import { lastSeenDeviceSelector } from "~/renderer/reducers/settings";
 import { getCurrentDevice } from "~/renderer/reducers/devices";
 import HelpDrawer from "./HelpDrawer";
@@ -86,9 +86,8 @@ const SyncOnboardingManual = ({ deviceModelId: strDeviceModelId }: SyncOnboardin
 
   const deviceModelId = stringToDeviceModelId(strDeviceModelId, DeviceModelId.stax);
   // Needed because the device object can be null or changed if disconnected/reconnected
-  const [lastKnownDeviceModelId, setLastKnownDeviceModelId] = useState<DeviceModelId>(
-    deviceModelId,
-  );
+  const [lastKnownDeviceModelId, setLastKnownDeviceModelId] =
+    useState<DeviceModelId>(deviceModelId);
 
   useEffect(() => {
     if (device) {

@@ -1,10 +1,7 @@
 import { Flex } from "@ledgerhq/native-ui";
 import React from "react";
 import { WebView } from "react-native-webview";
-import {
-  WebViewErrorEvent,
-  WebViewMessageEvent,
-} from "react-native-webview/lib/WebViewTypes";
+import { WebViewErrorEvent, WebViewMessageEvent } from "react-native-webview/lib/WebViewTypes";
 import { ImageProcessingError } from "@ledgerhq/live-common/customImage/errors";
 import { injectedCode } from "./injectedCode/imageProcessing";
 import { InjectedCodeDebugger } from "./InjectedCodeDebugger";
@@ -56,8 +53,7 @@ export default class ImageProcessor extends React.Component<Props> {
 
   componentDidUpdate(prevProps: Props) {
     if (prevProps.contrast !== this.props.contrast) this.setAndApplyContrast();
-    if (prevProps.imageBase64DataUri !== this.props.imageBase64DataUri)
-      this.computeResult();
+    if (prevProps.imageBase64DataUri !== this.props.imageBase64DataUri) this.computeResult();
   }
 
   handleWebViewMessage = ({ nativeEvent: { data } }: WebViewMessageEvent) => {
@@ -65,7 +61,8 @@ export default class ImageProcessor extends React.Component<Props> {
     const { type, payload } = JSON.parse(data);
     switch (type) {
       case "LOG":
-        __DEV__ && console.log("WEBVIEWLOG:", payload); // eslint-disable-line no-console
+        // eslint-disable-next-line no-console
+        __DEV__ && console.log("WEBVIEWLOG:", payload);
         break;
       case "ERROR":
         __DEV__ && console.error(payload);

@@ -53,8 +53,7 @@ describe("getWalletAPITransactionSignFlowInfos", () => {
     };
 
     // When
-    const { canEditFees, hasFeesProvided, liveTx } =
-      getWalletAPITransactionSignFlowInfos(tx);
+    const { canEditFees, hasFeesProvided, liveTx } = getWalletAPITransactionSignFlowInfos(tx);
 
     // Then
     expect(ethBridge).toBeCalledTimes(0);

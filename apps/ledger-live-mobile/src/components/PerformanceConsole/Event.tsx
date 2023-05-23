@@ -10,32 +10,23 @@ type Props = {
   isLast?: boolean;
 };
 
-const Event: React.FC<Props> = ({
-  report,
-  date,
-  showExtraProps = false,
-  isLast,
-}) => {
+const Event: React.FC<Props> = ({ report, date, showExtraProps = false, isLast }) => {
   const [forceShowExtra, setForceShowExtra] = useState(false);
   const propertiesToDisplay = showExtraProps
     ? report
     : // Filter less usefull properties
       (({
-        flowStartTimeSinceEpochMillis,
-        flowInstanceId,
-        resourceAcquisitionStatus,
-        timeToConsumeTouchEventMillis,
-        reportId,
+        flowStartTimeSinceEpochMillis: _flowStartTimeSinceEpochMillis,
+        flowInstanceId: _flowInstanceId,
+        resourceAcquisitionStatus: _resourceAcquisitionStatus,
+        timeToConsumeTouchEventMillis: _timeToConsumeTouchEventMillis,
+        reportId: _reportId,
         ...rest
       }) => rest)(report);
   const propertiesText = useMemo(
     () =>
       propertiesToDisplay
-        ? JSON.stringify(
-            propertiesToDisplay,
-            Object.keys(propertiesToDisplay).sort(),
-            2,
-          )
+        ? JSON.stringify(propertiesToDisplay, Object.keys(propertiesToDisplay).sort(), 2)
             .split("\n")
             .slice(1, -1)
             .join("\n")

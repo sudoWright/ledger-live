@@ -8,10 +8,7 @@ import {
   getAccountUnit,
   getMainAccount,
 } from "@ledgerhq/live-common/account/index";
-import {
-  getDefaultExplorerView,
-  getAddressExplorer,
-} from "@ledgerhq/live-common/explorers";
+import { getDefaultExplorerView, getAddressExplorer } from "@ledgerhq/live-common/explorers";
 import {
   useCosmosFamilyMappedDelegations,
   useCosmosFamilyPreloadData,
@@ -73,8 +70,7 @@ function Delegations({ account }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const mainAccount = getMainAccount(account) as CosmosAccount;
-  const delegations: CosmosMappedDelegation[] =
-    useCosmosFamilyMappedDelegations(mainAccount);
+  const delegations: CosmosMappedDelegation[] = useCosmosFamilyMappedDelegations(mainAccount);
 
   const currency = getAccountCurrency(mainAccount);
   const unit = getAccountUnit(mainAccount);
@@ -103,9 +99,7 @@ function Delegations({ account }: Props) {
   });
   const [delegation, setDelegation] = useState<CosmosMappedDelegation>();
   const [undelegation, setUndelegation] = useState<CosmosMappedUnbonding>();
-  const [banner, setBanner] = useState<
-    AccountBannerState & { description: string; cta: string }
-  >({
+  const [banner, setBanner] = useState<AccountBannerState & { description: string; cta: string }>({
     display: false,
     description: "",
     cta: "",
@@ -131,13 +125,10 @@ function Delegations({ account }: Props) {
     }) => {
       setDelegation(undefined);
       // This is complicated (even impossible?) to type properly…
-      (navigation as StackNavigationProp<{ [key: string]: object }>).navigate(
-        route,
-        {
-          screen,
-          params: { ...params, accountId: account.id },
-        },
-      );
+      (navigation as StackNavigationProp<{ [key: string]: object }>).navigate(route, {
+        screen,
+        params: { ...params, accountId: account.id },
+      });
     },
     [navigation, account.id],
   );
@@ -225,10 +216,7 @@ function Delegations({ account }: Props) {
 
   const onOpenExplorer = useCallback(
     (address: string) => {
-      const url = getAddressExplorer(
-        getDefaultExplorerView(account.currency),
-        address,
-      );
+      const url = getAddressExplorer(getDefaultExplorerView(account.currency), address);
       if (url) Linking.openURL(url);
     },
     [account.currency],
@@ -309,11 +297,7 @@ function Delegations({ account }: Props) {
                 {
                   label: t("cosmos.delegation.drawer.rewards"),
                   Component: (
-                    <LText
-                      numberOfLines={1}
-                      semiBold
-                      style={[styles.valueText]}
-                    >
+                    <LText numberOfLines={1} semiBold style={[styles.valueText]}>
                       {delegation.formattedPendingRewards ?? ""}
                     </LText>
                   ),
@@ -326,9 +310,7 @@ function Delegations({ account }: Props) {
                   label: t("cosmos.delegation.drawer.completionDate"),
                   Component: (
                     <LText numberOfLines={1} semiBold>
-                      <DateFromNow
-                        date={new Date(undelegation.completionDate).getTime()}
-                      />
+                      <DateFromNow date={new Date(undelegation.completionDate).getTime()} />
                     </LText>
                   ),
                 },
@@ -340,9 +322,7 @@ function Delegations({ account }: Props) {
                   label: t("cosmos.delegation.drawer.redelegatedFrom"),
                   Component: (
                     <Touchable
-                      onPress={() =>
-                        onOpenExplorer(redelegation.validatorSrcAddress)
-                      }
+                      onPress={() => onOpenExplorer(redelegation.validatorSrcAddress)}
                       event="DelegationOpenExplorer"
                     >
                       <LText
@@ -361,9 +341,7 @@ function Delegations({ account }: Props) {
                   label: t("cosmos.delegation.drawer.completionDate"),
                   Component: (
                     <LText numberOfLines={1} semiBold>
-                      <DateFromNow
-                        date={new Date(redelegation.completionDate).getTime()}
-                      />
+                      <DateFromNow date={new Date(redelegation.completionDate).getTime()} />
                     </LText>
                   ),
                 },
@@ -375,9 +353,7 @@ function Delegations({ account }: Props) {
 
   const actions = useMemo<DelegationDrawerActions>(() => {
     const rewardsDisabled =
-      !delegation ||
-      !delegation.pendingRewards ||
-      delegation.pendingRewards.isZero();
+      !delegation || !delegation.pendingRewards || delegation.pendingRewards.isZero();
 
     const redelegateEnabled = delegation && canRedelegate(account, delegation);
 
@@ -388,13 +364,8 @@ function Delegations({ account }: Props) {
           {
             label: t("delegation.actions.redelegate"),
             Icon: (props: IconProps) => (
-              <Circle
-                {...props}
-                bg={!redelegateEnabled ? colors.lightFog : colors.fog}
-              >
-                <RedelegateIcon
-                  color={!redelegateEnabled ? colors.grey : undefined}
-                />
+              <Circle {...props} bg={!redelegateEnabled ? colors.lightFog : colors.fog}>
+                <RedelegateIcon color={!redelegateEnabled ? colors.grey : undefined} />
               </Circle>
             ),
             disabled: !redelegateEnabled,
@@ -404,15 +375,8 @@ function Delegations({ account }: Props) {
           {
             label: t("delegation.actions.collectRewards"),
             Icon: (props: IconProps) => (
-              <Circle
-                {...props}
-                bg={
-                  rewardsDisabled ? colors.lightFog : rgba(colors.yellow, 0.2)
-                }
-              >
-                <ClaimRewardIcon
-                  color={rewardsDisabled ? colors.grey : undefined}
-                />
+              <Circle {...props} bg={rewardsDisabled ? colors.lightFog : rgba(colors.yellow, 0.2)}>
+                <ClaimRewardIcon color={rewardsDisabled ? colors.grey : undefined} />
               </Circle>
             ),
             disabled: rewardsDisabled,
@@ -424,15 +388,9 @@ function Delegations({ account }: Props) {
             Icon: (props: IconProps) => (
               <Circle
                 {...props}
-                bg={
-                  !undelegationEnabled
-                    ? colors.lightFog
-                    : rgba(colors.alert, 0.2)
-                }
+                bg={!undelegationEnabled ? colors.lightFog : rgba(colors.alert, 0.2)}
               >
-                <UndelegateIcon
-                  color={!undelegationEnabled ? colors.grey : undefined}
-                />
+                <UndelegateIcon color={!undelegationEnabled ? colors.grey : undefined} />
               </Circle>
             ),
             disabled: !undelegationEnabled,
@@ -490,11 +448,7 @@ function Delegations({ account }: Props) {
                 <CurrencyUnitValue value={totalRewardsAvailable} unit={unit} />
               </Text>
               <LText semiBold style={styles.subLabel} color="grey">
-                <CounterValue
-                  currency={currency}
-                  value={totalRewardsAvailable}
-                  withPlaceholder
-                />
+                <CounterValue currency={currency} value={totalRewardsAvailable} withPlaceholder />
               </LText>
             </View>
             <Button
@@ -532,10 +486,7 @@ function Delegations({ account }: Props) {
           <AccountSectionLabel
             name={t("account.delegation.sectionLabel")}
             RightComponent={
-              <DelegationLabelRight
-                disabled={delegationDisabled}
-                onPress={onDelegate}
-              />
+              <DelegationLabelRight disabled={delegationDisabled} onPress={onDelegate} />
             }
           />
           {delegations.map((d, i) => (
@@ -557,10 +508,7 @@ function Delegations({ account }: Props) {
           {undelegations.map((d, i) => (
             <View
               key={d.validatorAddress}
-              style={[
-                styles.delegationsWrapper,
-                { backgroundColor: colors.card },
-              ]}
+              style={[styles.delegationsWrapper, { backgroundColor: colors.card }]}
             >
               <DelegationRow
                 delegation={d}
@@ -576,11 +524,7 @@ function Delegations({ account }: Props) {
   );
 }
 
-export default function CosmosDelegations({
-  account,
-}: {
-  account: AccountLike;
-}) {
+export default function CosmosDelegations({ account }: { account: AccountLike }) {
   if (!(account as CosmosAccount).cosmosResources) return null;
   return <Delegations account={account as CosmosAccount} />;
 }

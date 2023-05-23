@@ -5,10 +5,7 @@ import { SwapCheckKYCStatusFailed } from "../../errors";
 import { getEnv } from "../../env";
 import { mockGetKYCStatus } from "./mock";
 
-export const getKYCStatus: GetKYCStatus = async (
-  provider: string,
-  id: string
-) => {
+export const getKYCStatus: GetKYCStatus = async (provider: string, id: string) => {
   const mockedStatus = getEnv("MOCK_SWAP_KYC");
   if (mockedStatus) return mockGetKYCStatus(id, mockedStatus);
 

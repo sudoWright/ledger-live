@@ -12,10 +12,7 @@ import { FirmwareUpdateNavigatorParamList } from "../../components/RootNavigator
 import { ManagerNavigatorStackParamList } from "../../components/RootNavigator/types/ManagerNavigator";
 
 type Navigation = CompositeScreenProps<
-  StackNavigatorProps<
-    FirmwareUpdateNavigatorParamList,
-    ScreenName.FirmwareUpdateConfirmation
-  >,
+  StackNavigatorProps<FirmwareUpdateNavigatorParamList, ScreenName.FirmwareUpdateConfirmation>,
   StackNavigatorProps<ManagerNavigatorStackParamList>
 >;
 type Props = Navigation;
@@ -38,9 +35,7 @@ export default function FirmwareUpdateConfirmation({ navigation }: Props) {
       <View style={styles.body}>
         <GenericSuccessView
           title={<Trans i18nKey="FirmwareUpdateConfirmation.title" />}
-          description={
-            <Trans i18nKey="FirmwareUpdateConfirmation.description" />
-          }
+          description={<Trans i18nKey="FirmwareUpdateConfirmation.description" />}
         />
         <Button
           event="FirmwareUpdateDone"

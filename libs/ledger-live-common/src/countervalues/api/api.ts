@@ -11,26 +11,20 @@ const baseURL = () => getEnv("LEDGER_COUNTERVALUES_API");
 const LATEST_CHUNK = 50;
 
 const latest = async (pairs: TrackingPair[], direct?: boolean) => {
-  const all = await promiseAllBatched(
-    4,
-    chunk(pairs, LATEST_CHUNK),
-    async (partial) => {
-      const { data } = await network({
-        method: "GET",
-        url: `${baseURL()}/latest${
-          direct ? "/direct" : "/indirect"
-        }?pairs=${partial
-          .map(
-            (p) =>
-              `${p.from.countervalueTicker ?? p.from.ticker}:${
-                p.to.countervalueTicker ?? p.to.ticker
-              }`
-          )
-          .join(",")}`,
-      });
-      return data;
-    }
-  );
+  const all = await promiseAllBatched(4, chunk(pairs, LATEST_CHUNK), async partial => {
+    const { data } = await network({
+      method: "GET",
+      url: `${baseURL()}/latest${direct ? "/direct" : "/indirect"}?pairs=${partial
+        .map(
+          p =>
+            `${p.from.countervalueTicker ?? p.from.ticker}:${
+              p.to.countervalueTicker ?? p.to.ticker
+            }`,
+        )
+        .join(",")}`,
+    });
+    return data;
+  });
   const data = all.reduce((acc, data) => acc.concat(data), []);
   return data;
 };
@@ -64,7 +58,7 @@ const api: CounterValuesAPI = {
     // spliting the direct and indirect
     const directP: TrackingPair[] = [];
     const indirectP: TrackingPair[] = [];
-    pairs.forEach((p) => {
+    pairs.forEach(p => {
       if (p.to.type !== "FiatCurrency") {
         directP.push(p);
       } else {

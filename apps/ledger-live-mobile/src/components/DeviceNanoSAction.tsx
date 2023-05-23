@@ -18,13 +18,7 @@ type Props = {
   error?: Error;
 };
 
-function DeviceNanoSAction({
-  action,
-  screen,
-  error,
-  width = 272,
-  wired,
-}: Props) {
+function DeviceNanoSAction({ action, screen, error, width = 272, wired }: Props) {
   const { colors } = useTheme();
   const color = error ? colors.alert : colors.live;
   const isRefusal = error && error.name.startsWith("UserRefused");

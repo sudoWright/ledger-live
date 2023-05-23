@@ -122,22 +122,16 @@ const reducer = (state: State, e: Event): State => {
 };
 
 export const createAction = (
-  task: (arg0: LoadImageInput) => Observable<LoadImageEvent>
+  task: (arg0: LoadImageInput) => Observable<LoadImageEvent>,
 ): LoadImageAction => {
-  const useHook = (
-    device: Device | null | undefined,
-    request: LoadImageRequest
-  ): State => {
+  const useHook = (device: Device | null | undefined, request: LoadImageRequest): State => {
     const [state, setState] = useState(() => getInitialState(device));
     const deviceSubject = useReplaySubject(device);
 
     useEffect(() => {
       if (state.imageLoaded) return;
 
-      const impl = getImplementation(currentMode)<
-        LoadImageEvent,
-        LoadImageRequest
-      >({
+      const impl = getImplementation(currentMode)<LoadImageEvent, LoadImageRequest>({
         deviceSubject,
         task,
         request,
@@ -146,7 +140,7 @@ export const createAction = (
       const sub = impl
         .pipe(
           tap((e: any) => log("actions-load-stax-image-event", e.type, e)),
-          scan(reducer, getInitialState())
+          scan(reducer, getInitialState()),
         )
         .subscribe(setState);
       return () => {

@@ -8,9 +8,7 @@ type Props = {
   status: TransactionStatus;
   onChange: (a: Transaction) => void;
   updateTransaction: (updater: any) => void;
-  mapStrategies?: (
-    a: FeeStrategy,
-  ) => FeeStrategy & {
+  mapStrategies?: (a: FeeStrategy) => FeeStrategy & {
     [x: string]: unknown;
   };
   [key: string]: unknown;

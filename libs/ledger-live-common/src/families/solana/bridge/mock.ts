@@ -21,25 +21,21 @@ function mockChainAPI(config: Config): ChainAPI {
           return undefined;
         }
         const method: Functions<ChainAPI> = propKey.toString() as any;
-        const mocks = mockedMethods.filter((mock) => mock.method === method);
+        const mocks = mockedMethods.filter(mock => mock.method === method);
         if (mocks.length === 0) {
           throw new Error(`no mock found for api method: ${method}`);
         }
         return function (...rawArgs: any[]) {
           const args = preprocessArgs(method, rawArgs);
-          const mock = mocks.find(({ params: mockArgs }) =>
-            isEqual(args)(mockArgs)
-          );
+          const mock = mocks.find(({ params: mockArgs }) => isEqual(args)(mockArgs));
           if (mock === undefined) {
             const argsJson = JSON.stringify(args);
-            throw new Error(
-              `no mock found for api method ${method} with args ${argsJson}`
-            );
+            throw new Error(`no mock found for api method ${method} with args ${argsJson}`);
           }
           return Promise.resolve(mock.answer);
         };
       },
-    }
+    },
   );
   return api as ChainAPI;
 }
@@ -71,11 +67,9 @@ function preprocessArgs(method: keyof ChainAPI, args: any) {
 function createMockDataForAPI() {
   const apiGetter = makeLRUCache(
     (config: Config) =>
-      Promise.resolve(
-        cached(queued(logged(getChainAPI(config), "/tmp/log"), 100))
-      ),
-    (config) => config.endpoint,
-    minutes(1000)
+      Promise.resolve(cached(queued(logged(getChainAPI(config), "/tmp/log"), 100))),
+    config => config.endpoint,
+    minutes(1000),
   );
   return {
     getAPI: apiGetter,

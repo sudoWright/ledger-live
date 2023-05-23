@@ -24,7 +24,7 @@ enum FlagMasks {
 
 const getBatteryStatus = async (
   transport: Transport,
-  p2: BatteryStatusTypes = BatteryStatusTypes.BATTERY_FLAGS
+  p2: BatteryStatusTypes = BatteryStatusTypes.BATTERY_FLAGS,
 ): Promise<BatteryStatusFlags | number> => {
   const res = await transport.send(0xe0, 0x10, 0x00, p2);
   const status = res.readUInt16BE(res.length - 2);

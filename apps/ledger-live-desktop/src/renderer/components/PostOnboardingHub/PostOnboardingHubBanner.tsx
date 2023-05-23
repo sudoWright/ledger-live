@@ -22,9 +22,10 @@ const PostOnboardingHubBanner = () => {
   const dispatch = useDispatch();
   const navigateToPostOnboardingHub = useNavigateToPostOnboardingHubCallback();
 
-  const handleNavigateToPostOnboardingHub = useCallback(() => navigateToPostOnboardingHub(), [
-    navigateToPostOnboardingHub,
-  ]);
+  const handleNavigateToPostOnboardingHub = useCallback(
+    () => navigateToPostOnboardingHub(),
+    [navigateToPostOnboardingHub],
+  );
 
   const handleHidePostOnboardingHubBanner = useCallback(() => {
     dispatch(hidePostOnboardingWalletEntryPoint());

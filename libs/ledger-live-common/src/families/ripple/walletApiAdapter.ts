@@ -9,20 +9,19 @@ import { Transaction } from "./types";
 
 const CAN_EDIT_FEES = true;
 
-const areFeesProvided: AreFeesProvided<WalletAPIRippleTransaction> = (tx) =>
-  !!tx.fee;
+const areFeesProvided: AreFeesProvided<WalletAPIRippleTransaction> = tx => !!tx.fee;
 
 const convertToLiveTransaction: ConvertToLiveTransaction<
   WalletAPIRippleTransaction,
   Transaction
-> = (tx) => {
+> = tx => {
   return tx;
 };
 
 const getWalletAPITransactionSignFlowInfos: GetWalletAPITransactionSignFlowInfos<
   WalletAPIRippleTransaction,
   Transaction
-> = (tx) => {
+> = tx => {
   return {
     canEditFees: CAN_EDIT_FEES,
     liveTx: convertToLiveTransaction(tx),

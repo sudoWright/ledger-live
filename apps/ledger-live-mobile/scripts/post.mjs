@@ -3,8 +3,7 @@ import "zx/globals";
 
 cd(path.join(__dirname, ".."));
 
-const syncFamilies = async () =>
-  await $`zx ./scripts/sync-families-dispatch.mjs`;
+const syncFamilies = async () => await $`zx ./scripts/sync-families-dispatch.mjs`;
 
 const final = async () => {
   // Had to remove the following because we already have the AsyncSocket lib as a dependency from Flipper 🐬
@@ -27,7 +26,7 @@ BRAZE_CUSTOM_ENDPOINT="sdk.fra-02.braze.eu"`;
     await fs.promises.writeFile(".env", str, "utf8");
   }
 
-  if (process.env["DEBUG_RNDEBUGGER"] == "1") {
+  if (process.env.DEBUG_RNDEBUGGER == "1") {
     await $`rndebugger-open`;
   }
 
@@ -40,13 +39,11 @@ BRAZE_CUSTOM_ENDPOINT="sdk.fra-02.braze.eu"`;
     }
   } catch (error) {
     echo(
-      chalk.red(
-        "Error: `bundle` command is missing. Please install Bundler. https://bundler.io",
-      ),
+      chalk.red("Error: `bundle` command is missing. Please install Bundler. https://bundler.io"),
     );
   }
 
-  if (os.platform() === "darwin" && !process.env["SKIP_BUNDLE_CHECK"]) {
+  if (os.platform() === "darwin" && !process.env.SKIP_BUNDLE_CHECK) {
     cd("ios");
     try {
       await $`bundle exec pod install --deployment --repo-update`;

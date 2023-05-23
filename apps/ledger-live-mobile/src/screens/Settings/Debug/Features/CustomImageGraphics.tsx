@@ -1,13 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Image, LayoutChangeEvent, StyleSheet } from "react-native";
-import {
-  Button,
-  Divider,
-  Flex,
-  InfiniteLoader,
-  Switch,
-  Text,
-} from "@ledgerhq/native-ui";
+import { Button, Divider, Flex, InfiniteLoader, Switch, Text } from "@ledgerhq/native-ui";
 import { useTranslation } from "react-i18next";
 import { DeviceModelId } from "@ledgerhq/devices";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -89,17 +82,12 @@ export default function DebugCustomImageGraphics() {
   );
 
   return (
-    <ImageSourceContext.Provider
-      value={{ source: { uri: croppedImage?.imageBase64DataUri } }}
-    >
+    <ImageSourceContext.Provider value={{ source: { uri: croppedImage?.imageBase64DataUri } }}>
       {showAllAssets ? (
         <NavigationScrollView contentContainerStyle={{ paddingBottom }}>
           <Flex style={styles.root}>
             <Text mb={3}>lottie: allowConnection</Text>
-            <FramedImageWithLottieWithContext
-              loadingProgress={0}
-              lottieSource={allowConnection}
-            />
+            <FramedImageWithLottieWithContext loadingProgress={0} lottieSource={allowConnection} />
             <Divider />
             <Text mb={3}>lottie: confirmLockscreen</Text>
             <FramedImageWithLottieWithContext
@@ -119,9 +107,7 @@ export default function DebugCustomImageGraphics() {
             {slider}
             <Divider />
             <Text mb={3}>FramedImage component, previewConfig</Text>
-            <FramedImageWithContext frameConfig={previewConfig}>
-              {loader}
-            </FramedImageWithContext>
+            <FramedImageWithContext frameConfig={previewConfig}>{loader}</FramedImageWithContext>
           </Flex>
         </NavigationScrollView>
       ) : (
@@ -143,11 +129,7 @@ export default function DebugCustomImageGraphics() {
         onLayout={onDebugMenuLayout}
       >
         <Flex p={4}>
-          <Switch
-            checked={showAllAssets}
-            label="Show all assets"
-            onChange={setShowAllAssets}
-          />
+          <Switch checked={showAllAssets} label="Show all assets" onChange={setShowAllAssets} />
           {showAllAssets ? null : (
             <Flex mt={3}>
               {deviceActionStep === "loading" ? slider : null}

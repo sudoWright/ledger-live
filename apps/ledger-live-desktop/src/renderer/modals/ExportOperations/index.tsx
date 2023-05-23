@@ -46,7 +46,9 @@ const exportOperations = async (
     if (res && callback) {
       callback();
     }
-  } catch (error) {}
+  } catch (error) {
+    // ignore error
+  }
 };
 function ExportOperations({ accounts, closeModal, countervalueCurrency }: Props) {
   const [checkedIds, setCheckedIds] = useState<string[]>([]);

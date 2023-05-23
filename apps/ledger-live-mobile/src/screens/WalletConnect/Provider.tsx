@@ -27,16 +27,13 @@ const Provider = ({ children }: { children: React.ReactNode }) => {
     const interval = setInterval(() => {
       setIsReady(!!isReadyRef.current);
     }, 500);
-    // eslint-disable-next-line consistent-return
+
     return () => clearInterval(interval);
   });
   return (
     <ProviderCommon
       onMessage={(wcCallRequest, account) => {
-        if (
-          wcCallRequest.type === "transaction" &&
-          wcCallRequest.method === "send"
-        ) {
+        if (wcCallRequest.type === "transaction" && wcCallRequest.method === "send") {
           return () =>
             navigate(NavigatorName.SendFunds, {
               screen: ScreenName.SendSummary,

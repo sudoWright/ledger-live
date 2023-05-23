@@ -14,6 +14,6 @@ export interface IExplorer {
   getAddressTxsSinceLastTxBlock(
     batchSize: number,
     address: Address,
-    lastTx: TX | undefined
+    lastTx: TX | undefined,
   ): Promise<TX[]>;
 }

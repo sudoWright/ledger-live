@@ -50,16 +50,14 @@ const StepAmount = (props: StepProps) => {
     [updateValidator],
   );
   useEffect(() => {
-    onUpdateTransaction(
-      (transaction: Transaction): AccountBridge<Transaction> => {
-        if (transaction.amount.isEqualTo(value)) {
-          return transaction;
-        }
-        return bridge.updateTransaction(transaction, {
-          amount: value,
-        });
-      },
-    );
+    onUpdateTransaction((transaction: Transaction): AccountBridge<Transaction> => {
+      if (transaction.amount.isEqualTo(value)) {
+        return transaction;
+      }
+      return bridge.updateTransaction(transaction, {
+        amount: value,
+      });
+    });
   }, [bridge, onUpdateTransaction, value]);
   return (
     <Box flow={1}>

@@ -7,11 +7,7 @@ import Eth from "@ledgerhq/hw-app-eth";
  */
 const getAddress: Resolver = async (transport, { path, verify }) => {
   const ethBindings = new Eth(transport);
-  const { address, publicKey, chainCode } = await ethBindings.getAddress(
-    path,
-    verify,
-    false
-  );
+  const { address, publicKey, chainCode } = await ethBindings.getAddress(path, verify, false);
 
   return {
     address: eip55.encode(address),

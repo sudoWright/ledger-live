@@ -80,10 +80,10 @@ const Item = ({
   }, [addAccount, currency]);
   const version = (installed && installed.version) || app.version;
   const newVersion = installed && installed.availableVersion;
-  const availableApp = useMemo(() => state.apps.find(({ name }) => name === app.name), [
-    app.name,
-    state.apps,
-  ]);
+  const availableApp = useMemo(
+    () => state.apps.find(({ name }) => name === app.name),
+    [app.name, state.apps],
+  );
 
   const ffKey = currencyId ? formatCurrencyIdToFeatureKey(currencyId) : "";
   const feature = useFeature(ffKey as FeatureId);

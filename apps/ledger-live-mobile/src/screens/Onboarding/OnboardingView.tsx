@@ -41,45 +41,31 @@ function OnboardingView({
   const { colors } = useTheme();
   const navigation = useNavigation();
 
-  // eslint-disable-next-line consistent-return
   const handlecustomBackAction = () => {
     if (customBackAction) return customBackAction();
     navigation.goBack();
   };
 
-  // eslint-disable-next-line consistent-return
   const handlecustomCloseAction = () => {
     if (customCloseAction) return customCloseAction();
     navigation.dispatch(StackActions.popToTop());
   };
 
   return (
-    <SafeAreaView
-      style={[{ flex: 1 }, { backgroundColor: colors.background.main }]}
-    >
+    <SafeAreaView style={[{ flex: 1 }, { backgroundColor: colors.background.main }]}>
       {/* HEADER */}
       <Flex mb={8} px={6} pt={8}>
-        <Flex
-          flexDirection="row"
-          justifyContent="space-between"
-          mb={subTitle ? 9 : 6}
-        >
+        <Flex flexDirection="row" justifyContent="space-between" mb={subTitle ? 9 : 6}>
           <View>
             {hasBackButton ? (
-              <TouchableOpacity
-                onPress={handlecustomBackAction}
-                hitSlop={hitSlop}
-              >
+              <TouchableOpacity onPress={handlecustomBackAction} hitSlop={hitSlop}>
                 <Icons.ArrowLeftMedium size="24px" />
               </TouchableOpacity>
             ) : null}
           </View>
           <View>
             {hasCloseButton ? (
-              <TouchableOpacity
-                onPress={handlecustomCloseAction}
-                hitSlop={hitSlop}
-              >
+              <TouchableOpacity onPress={handlecustomCloseAction} hitSlop={hitSlop}>
                 <Icons.CloseMedium size="24px" />
               </TouchableOpacity>
             ) : null}

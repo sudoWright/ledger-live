@@ -18,10 +18,7 @@ type Props = StackNavigatorProps<
   ScreenName.FirmwareUpdateReleaseNotes
 >;
 
-export default function FirmwareUpdateReleaseNotes({
-  navigation,
-  route,
-}: Props) {
+export default function FirmwareUpdateReleaseNotes({ navigation, route }: Props) {
   const { colors } = useTheme();
   const onNext = useCallback(() => {
     navigation.navigate(ScreenName.FirmwareUpdateCheckId, route.params);
@@ -40,10 +37,7 @@ export default function FirmwareUpdateReleaseNotes({
       ]}
     >
       <TrackScreen category="FirmwareUpdate" name="ReleaseNotes" />
-      <NavigationScrollView
-        style={styles.body}
-        contentContainerStyle={styles.content}
-      >
+      <NavigationScrollView style={styles.body} contentContainerStyle={styles.content}>
         <LText style={styles.intro}>
           <Trans
             i18nKey="FirmwareUpdateReleaseNotes.introTitle"

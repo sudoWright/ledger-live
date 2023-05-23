@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import "@formatjs/intl-getcanonicallocales/polyfill";
 
 import "@formatjs/intl-locale/polyfill";
@@ -54,8 +53,9 @@ import "@azure/core-asynciterator-polyfill";
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 global.Buffer = require("buffer").Buffer;
 
+// eslint-disable-next-line no-console
 if (!console.assert) {
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  // eslint-disable-next-line no-console, @typescript-eslint/no-empty-function
   console.assert = () => {};
 }
 

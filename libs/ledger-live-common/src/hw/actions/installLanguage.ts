@@ -26,11 +26,7 @@ type State = {
   progress?: number;
 };
 
-type InstallLanguageAction = Action<
-  InstallLanguageRequest,
-  State,
-  boolean | undefined
->;
+type InstallLanguageAction = Action<InstallLanguageRequest, State, boolean | undefined>;
 
 const mapResult = ({ languageInstalled }: State) => languageInstalled;
 
@@ -106,22 +102,16 @@ const reducer = (state: State, e: Event): State => {
 };
 
 export const createAction = (
-  task: (arg0: InstallLanguageInput) => Observable<InstallLanguageEvent>
+  task: (arg0: InstallLanguageInput) => Observable<InstallLanguageEvent>,
 ): InstallLanguageAction => {
-  const useHook = (
-    device: Device | null | undefined,
-    request: InstallLanguageRequest
-  ): State => {
+  const useHook = (device: Device | null | undefined, request: InstallLanguageRequest): State => {
     const [state, setState] = useState(() => getInitialState(device));
     const deviceSubject = useReplaySubject(device);
 
     useEffect(() => {
       if (state.languageInstalled) return;
 
-      const impl = getImplementation(currentMode)<
-        InstallLanguageEvent,
-        InstallLanguageRequest
-      >({
+      const impl = getImplementation(currentMode)<InstallLanguageEvent, InstallLanguageRequest>({
         deviceSubject,
         task,
         request,
@@ -130,7 +120,7 @@ export const createAction = (
       const sub = impl
         .pipe(
           tap((e: any) => log("actions-install-language-event", e.type, e)),
-          scan(reducer, getInitialState())
+          scan(reducer, getInitialState()),
         )
         .subscribe(setState);
       return () => {

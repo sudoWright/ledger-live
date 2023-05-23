@@ -119,7 +119,7 @@ const StepReceiveStakingFlow = (props: StepProps) => {
   );
 };
 
-type Manage = ReturnType<typeof perFamilyManageActions[keyof typeof perFamilyManageActions]>;
+type Manage = ReturnType<(typeof perFamilyManageActions)[keyof typeof perFamilyManageActions]>;
 export const StepReceiveStakingFooter = (props: StepProps) => {
   const { t } = useTranslation();
   const [action, setAction] = useState<Manage>({} as Manage);

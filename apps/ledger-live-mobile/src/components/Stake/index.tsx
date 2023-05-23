@@ -1,31 +1,21 @@
-/* eslint-disable consistent-return */
 import { useMemo, useLayoutEffect, useCallback } from "react";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Account } from "@ledgerhq/types-live";
-import {
-  listCurrencies,
-  filterCurrencies,
-} from "@ledgerhq/live-common/currencies/helpers";
+import { listCurrencies, filterCurrencies } from "@ledgerhq/live-common/currencies/helpers";
 import { useFeature } from "@ledgerhq/live-common/featureFlags/index";
 import { NavigatorName, ScreenName } from "../../const";
 import perFamilyAccountActions from "../../generated/accountActions";
 import logger from "../../logger";
-import type {
-  StackNavigatorProps,
-  BaseComposite,
-} from "../RootNavigator/types/helpers";
+import type { StackNavigatorProps, BaseComposite } from "../RootNavigator/types/helpers";
 import type { StakeNavigatorParamList } from "../RootNavigator/types/StakeNavigator";
 
-type Props = BaseComposite<
-  StackNavigatorProps<StakeNavigatorParamList, ScreenName.Stake>
->;
+type Props = BaseComposite<StackNavigatorProps<StakeNavigatorParamList, ScreenName.Stake>>;
 
 const StakeFlow = ({ route }: Props) => {
   const featureFlag = useFeature("stakePrograms");
   const currencies = route?.params?.currencies || featureFlag?.params?.list;
-  const navigation =
-    useNavigation<StackNavigationProp<{ [key: string]: object | undefined }>>();
+  const navigation = useNavigation<StackNavigationProp<{ [key: string]: object | undefined }>>();
   const cryptoCurrencies = useMemo(() => {
     return filterCurrencies(listCurrencies(true), {
       currencies: currencies || [],
@@ -52,10 +42,7 @@ const StakeFlow = ({ route }: Props) => {
       const [name, options] = stakeFlow;
 
       // TODO: Remove after Kiln stake implementation was be done
-      if (
-        account?.currency?.family === "ethereum" &&
-        name === NavigatorName.Base
-      ) {
+      if (account?.currency?.family === "ethereum" && name === NavigatorName.Base) {
         navigation.navigate(name, {
           screen: options.screen,
           params: {

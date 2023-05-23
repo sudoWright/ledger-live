@@ -9,8 +9,7 @@ export const cryptopanicAvailableRegions = [
   "ru",
 ] as const;
 
-export type CryptopanicAvailableRegionsType =
-  typeof cryptopanicAvailableRegions[number];
+export type CryptopanicAvailableRegionsType = (typeof cryptopanicAvailableRegions)[number];
 
 export type CryptopanicNews = {
   kind: "news";
@@ -34,9 +33,9 @@ export type CryptopanicNews = {
   ];
   id: number;
   url: string;
-  // eslint-disable-next-line camelcase
+
   published_at: string;
-  // eslint-disable-next-line camelcase
+
   created_at: string;
 };
 
@@ -55,21 +54,14 @@ type CryptopanicPostsResponse = {
 };
 
 export type CryptopanicGetParams = {
-  filter?:
-    | "rising"
-    | "hot"
-    | "bullish"
-    | "bearish"
-    | "important"
-    | "saved"
-    | "lol";
+  filter?: "rising" | "hot" | "bullish" | "bearish" | "important" | "saved" | "lol";
   public?: boolean;
   currencies?: [string];
   regions?: [CryptopanicAvailableRegionsType];
   metadata?: boolean;
   approved?: boolean;
   page?: number;
-  // eslint-disable-next-line camelcase
+
   auth_token: string;
 };
 
@@ -87,18 +79,16 @@ function createSearchParams(params: CryptopanicGetParams) {
   return searchParams;
 }
 
-export async function getPosts(
-  params: CryptopanicGetParams,
-): Promise<CryptopanicPostsResponse> {
+export async function getPosts(params: CryptopanicGetParams): Promise<CryptopanicPostsResponse> {
   const formattedParams = createSearchParams(params).toString();
 
-  const response = await fetch(
-    `https://cryptopanic.com/api/v1/posts/?${formattedParams}`,
-  ).then(response => {
-    if (!response.ok) {
-      throw new Error("Network response was not OK");
-    }
-    return response.json();
-  });
+  const response = await fetch(`https://cryptopanic.com/api/v1/posts/?${formattedParams}`).then(
+    response => {
+      if (!response.ok) {
+        throw new Error("Network response was not OK");
+      }
+      return response.json();
+    },
+  );
   return response;
 }

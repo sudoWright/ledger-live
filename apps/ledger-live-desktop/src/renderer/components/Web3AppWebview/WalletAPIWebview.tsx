@@ -1,5 +1,3 @@
-/* eslint-disable react/prop-types */
-
 import * as remote from "@electron/remote";
 import React, { forwardRef, RefObject, useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -291,6 +289,7 @@ export const WalletAPIWebview = forwardRef<WebviewAPI, WebviewProps>(
 
     return (
       <>
+        {/* eslint-disable react/no-unknown-property */}
         <webview
           ref={webviewRef}
           /**
@@ -311,6 +310,7 @@ export const WalletAPIWebview = forwardRef<WebviewAPI, WebviewProps>(
           allowpopups="true"
           {...webviewProps}
         />
+        {/* eslint-enable react/no-unknown-property */}
         {!widgetLoaded ? (
           <Loader>
             <BigSpinner size={50} />

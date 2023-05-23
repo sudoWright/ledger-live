@@ -2,39 +2,18 @@ import React, { useEffect, useState } from "react";
 import { Platform, ScrollView, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import styled from "styled-components/native";
-import {
-  LockedDeviceError,
-  PeerRemovedPairing,
-  WrongDeviceForAccount,
-} from "@ledgerhq/errors";
+import { LockedDeviceError, PeerRemovedPairing, WrongDeviceForAccount } from "@ledgerhq/errors";
 import { TokenCurrency } from "@ledgerhq/types-cryptoassets";
 import { Transaction } from "@ledgerhq/live-common/generated/types";
 import { getDeviceModel } from "@ledgerhq/devices";
 import { Device } from "@ledgerhq/live-common/hw/actions/types";
 import { AppRequest } from "@ledgerhq/live-common/hw/actions/app";
 import firmwareUpdateRepair from "@ledgerhq/live-common/hw/firmwareUpdate-repair";
-import {
-  getProviderName,
-  getNoticeType,
-} from "@ledgerhq/live-common/exchange/swap/utils/index";
-import {
-  InfiniteLoader,
-  Text,
-  Flex,
-  Tag,
-  Icons,
-  BoxedIcon,
-  Log,
-} from "@ledgerhq/native-ui";
-import {
-  LockAltMedium,
-  DownloadMedium,
-} from "@ledgerhq/native-ui/assets/icons";
+import { getProviderName, getNoticeType } from "@ledgerhq/live-common/exchange/swap/utils/index";
+import { InfiniteLoader, Text, Flex, Tag, Icons, BoxedIcon, Log } from "@ledgerhq/native-ui";
+import { LockAltMedium, DownloadMedium } from "@ledgerhq/native-ui/assets/icons";
 import BigNumber from "bignumber.js";
-import {
-  ExchangeRate,
-  Exchange,
-} from "@ledgerhq/live-common/exchange/swap/types";
+import { ExchangeRate, Exchange } from "@ledgerhq/live-common/exchange/swap/types";
 import {
   getAccountUnit,
   getMainAccount,
@@ -68,10 +47,7 @@ import { TrackScreen, track } from "../../analytics";
 import CurrencyUnitValue from "../CurrencyUnitValue";
 import TermsFooter, { TermsProviders } from "../TermsFooter";
 import CurrencyIcon from "../CurrencyIcon";
-import {
-  FramedImageWithContext,
-  transferConfig,
-} from "../CustomImage/FramedImage";
+import { FramedImageWithContext, transferConfig } from "../CustomImage/FramedImage";
 import {
   Props as FramedImageWithLottieProps,
   FramedImageWithLottieWithContext,
@@ -91,18 +67,12 @@ type AnimationContainerExtraProps = {
   withConnectDeviceHeight?: boolean;
   withVerifyAddressHeight?: boolean;
 };
-const AnimationContainer = styled(Flex).attrs(
-  (p: AnimationContainerExtraProps) => ({
-    alignSelf: "stretch",
-    alignItems: "center",
-    justifyContent: "center",
-    height: p.withConnectDeviceHeight
-      ? "100px"
-      : p.withVerifyAddressHeight
-      ? "72px"
-      : undefined,
-  }),
-)<AnimationContainerExtraProps>``;
+const AnimationContainer = styled(Flex).attrs((p: AnimationContainerExtraProps) => ({
+  alignSelf: "stretch",
+  alignItems: "center",
+  justifyContent: "center",
+  height: p.withConnectDeviceHeight ? "100px" : p.withVerifyAddressHeight ? "72px" : undefined,
+}))<AnimationContainerExtraProps>``;
 
 const ActionContainer = styled(Flex).attrs({
   alignSelf: "stretch",
@@ -167,9 +137,7 @@ export function renderRequestQuitApp({
   return (
     <Wrapper>
       <AnimationContainer>
-        <Animation
-          source={getDeviceAnimation({ device, key: "quitApp", theme })}
-        />
+        <Animation source={getDeviceAnimation({ device, key: "quitApp", theme })} />
       </AnimationContainer>
       <CenteredText>{t("DeviceAction.quitApp")}</CenteredText>
     </Wrapper>
@@ -227,9 +195,7 @@ export function renderVerifyAddress({
   return (
     <Wrapper>
       <AnimationContainer withVerifyAddressHeight={device.modelId !== "blue"}>
-        <Animation
-          source={getDeviceAnimation({ device, key: "verify", theme })}
-        />
+        <Animation source={getDeviceAnimation({ device, key: "verify", theme })} />
       </AnimationContainer>
       <TitleText>{t("DeviceAction.verifyAddress.title")}</TitleText>
       <DescriptionText>
@@ -274,9 +240,7 @@ export function renderConfirmSwap({
   const ProviderIcon = providerIcons[exchangeRate.provider.toLowerCase()];
   const providerName = getProviderName(exchangeRate.provider);
   const noticeType = getNoticeType(exchangeRate.provider);
-  const alertProperties = noticeType.learnMore
-    ? { learnMoreUrl: urls.swap.learnMore }
-    : {};
+  const alertProperties = noticeType.learnMore ? { learnMoreUrl: urls.swap.learnMore } : {};
   return (
     <ScrollView>
       <Wrapper width="100%">
@@ -285,13 +249,8 @@ export function renderConfirmSwap({
             providerName,
           })}
         </Alert>
-        <AnimationContainer
-          marginTop="16px"
-          withVerifyAddressHeight={device.modelId !== "blue"}
-        >
-          <Animation
-            source={getDeviceAnimation({ device, key: "sign", theme })}
-          />
+        <AnimationContainer marginTop="16px" withVerifyAddressHeight={device.modelId !== "blue"}>
+          <Animation source={getDeviceAnimation({ device, key: "sign", theme })} />
         </AnimationContainer>
         <TitleText>{t("DeviceAction.confirmSwap.title")}</TitleText>
 
@@ -311,11 +270,7 @@ export function renderConfirmSwap({
             <Text>
               <CurrencyUnitValue
                 unit={getAccountUnit(exchange.toAccount)}
-                value={
-                  amountExpectedTo
-                    ? new BigNumber(amountExpectedTo)
-                    : exchangeRate.toAmount
-                }
+                value={amountExpectedTo ? new BigNumber(amountExpectedTo) : exchangeRate.toAmount}
                 disableRounding
                 showCode
               />
@@ -336,12 +291,7 @@ export function renderConfirmSwap({
             <Text>
               <CurrencyUnitValue
                 unit={getFeesUnit(
-                  getFeesCurrency(
-                    getMainAccount(
-                      exchange.fromAccount,
-                      exchange.fromParentAccount,
-                    ),
-                  ),
+                  getFeesCurrency(getMainAccount(exchange.fromAccount, exchange.fromParentAccount)),
                 )}
                 value={new BigNumber(estimatedFees || 0)}
                 disableRounding
@@ -352,20 +302,14 @@ export function renderConfirmSwap({
 
           <FieldItem title={t("DeviceAction.swap2.sourceAccount")}>
             <Flex flexDirection="row" alignItems="center">
-              <CurrencyIcon
-                size={20}
-                currency={getAccountCurrency(exchange.fromAccount)}
-              />
+              <CurrencyIcon size={20} currency={getAccountCurrency(exchange.fromAccount)} />
               <Text marginLeft={2}>{getAccountName(exchange.fromAccount)}</Text>
             </Flex>
           </FieldItem>
 
           <FieldItem title={t("DeviceAction.swap2.targetAccount")}>
             <Flex flexDirection="row" alignItems="center">
-              <CurrencyIcon
-                size={20}
-                currency={getAccountCurrency(exchange.toAccount)}
-              />
+              <CurrencyIcon size={20} currency={getAccountCurrency(exchange.toAccount)} />
               <Text marginLeft={2}>{getAccountName(exchange.toAccount)}</Text>
             </Flex>
           </FieldItem>
@@ -377,13 +321,7 @@ export function renderConfirmSwap({
   );
 }
 
-function FieldItem({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function FieldItem({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Flex flexDirection="row" justifyContent="space-between" paddingY={4}>
       <Text color="neutral.c70">{title}</Text>
@@ -406,10 +344,7 @@ export function renderConfirmSell({
       <Alert type="primary" learnMoreUrl={urls.swap.learnMore}>
         {t("DeviceAction.confirmSell.alert")}
       </Alert>
-      <AnimationContainer
-        marginTop="16px"
-        withVerifyAddressHeight={device.modelId !== "blue"}
-      >
+      <AnimationContainer marginTop="16px" withVerifyAddressHeight={device.modelId !== "blue"}>
         <Animation source={getDeviceAnimation({ device, key: "sign" })} />
       </AnimationContainer>
       <TitleText>{t("DeviceAction.confirmSell.title")}</TitleText>
@@ -438,9 +373,7 @@ export function renderAllowManager({
         </Text>
       </Flex>
       <AnimationContainer>
-        <Animation
-          source={getDeviceAnimation({ device, key: "allowManager", theme })}
-        />
+        <Animation source={getDeviceAnimation({ device, key: "allowManager", theme })} />
       </AnimationContainer>
     </Wrapper>
   );
@@ -519,9 +452,7 @@ const AllowOpeningApp = ({
   return (
     <Wrapper>
       <AnimationContainer>
-        <Animation
-          source={getDeviceAnimation({ device, key: "openApp", theme })}
-        />
+        <Animation source={getDeviceAnimation({ device, key: "openApp", theme })} />
       </AnimationContainer>
       <TitleText>{t("DeviceAction.allowAppPermission", { wording })}</TitleText>
       {tokenContext ? (
@@ -594,29 +525,16 @@ export function renderLockedDeviceError({
   onRetry?: (() => void) | null;
   device?: Device;
 }) {
-  const productName = device
-    ? getDeviceModel(device.modelId).productName
-    : null;
+  const productName = device ? getDeviceModel(device.modelId).productName : null;
 
   return (
     <Wrapper>
       <Flex flexDirection="column" alignItems="center" alignSelf="stretch">
         <Flex mb={5}>
-          <BoxedIcon
-            size={64}
-            Icon={LockAltMedium}
-            iconSize={24}
-            iconColor="neutral.c100"
-          />
+          <BoxedIcon size={64} Icon={LockAltMedium} iconSize={24} iconColor="neutral.c100" />
         </Flex>
 
-        <Text
-          variant="h4"
-          fontWeight="semiBold"
-          textAlign="center"
-          numberOfLines={3}
-          mb={6}
-        >
+        <Text variant="h4" fontWeight="semiBold" textAlign="center" numberOfLines={3} mb={6}>
           {t("errors.LockedDeviceError.title")}
         </Text>
         <Text variant="paragraph" textAlign="center" numberOfLines={3} mb={6}>
@@ -689,24 +607,14 @@ export function renderError({
 
   return (
     <Wrapper>
-      <GenericErrorView
-        error={error}
-        withDescription
-        withIcon
-        Icon={Icon}
-        iconColor={iconColor}
-      >
+      <GenericErrorView error={error} withDescription withIcon Icon={Icon} iconColor={iconColor}>
         {showRetryIfAvailable && (onRetry || managerAppName) ? (
           <ActionContainer marginBottom={0} marginTop={32}>
             <StyledButton
               event="DeviceActionErrorRetry"
               type="main"
               outline={false}
-              title={
-                managerAppName
-                  ? t("DeviceAction.button.openManager")
-                  : t("common.retry")
-              }
+              title={managerAppName ? t("DeviceAction.button.openManager") : t("common.retry")}
               onPress={onPress}
             />
           </ActionContainer>
@@ -724,19 +632,14 @@ export function RequiredFirmwareUpdate({
   navigation: StackNavigationProp<ParamListBase>;
   device: Device;
 }) {
-  const lastSeenDevice: DeviceModelInfo | null | undefined = useSelector(
-    lastSeenDeviceSelector,
-  );
+  const lastSeenDevice: DeviceModelInfo | null | undefined = useSelector(lastSeenDeviceSelector);
 
   const usbFwUpdateFeatureFlag = useFeature("llmUsbFirmwareUpdate");
   const isUsbFwVersionUpdateSupported =
-    lastSeenDevice &&
-    isFirmwareUpdateVersionSupported(lastSeenDevice.deviceInfo, device.modelId);
+    lastSeenDevice && isFirmwareUpdateVersionSupported(lastSeenDevice.deviceInfo, device.modelId);
 
   const usbFwUpdateActivated =
-    usbFwUpdateFeatureFlag?.enabled &&
-    Platform.OS === "android" &&
-    isUsbFwVersionUpdateSupported;
+    usbFwUpdateFeatureFlag?.enabled && Platform.OS === "android" && isUsbFwVersionUpdateSupported;
 
   const deviceName = getDeviceModel(device.modelId).productName;
 
@@ -755,21 +658,10 @@ export function RequiredFirmwareUpdate({
     <Wrapper>
       <Flex flexDirection="column" alignItems="center" alignSelf="stretch">
         <Flex mb={5}>
-          <BoxedIcon
-            size={64}
-            Icon={DownloadMedium}
-            iconSize={24}
-            iconColor="neutral.c100"
-          />
+          <BoxedIcon size={64} Icon={DownloadMedium} iconSize={24} iconColor="neutral.c100" />
         </Flex>
 
-        <Text
-          variant="h4"
-          fontWeight="semiBold"
-          textAlign="center"
-          numberOfLines={3}
-          mb={6}
-        >
+        <Text variant="h4" fontWeight="semiBold" textAlign="center" numberOfLines={3} mb={6}>
           {usbFwUpdateActivated
             ? t("firmwareUpdateRequired.updateAvailableFromLLM.title", {
                 deviceName,
@@ -783,12 +675,9 @@ export function RequiredFirmwareUpdate({
             ? t("firmwareUpdateRequired.updateAvailableFromLLM.description", {
                 deviceName,
               })
-            : t(
-                "firmwareUpdateRequired.updateNotAvailableFromLLM.description",
-                {
-                  deviceName,
-                },
-              )}
+            : t("firmwareUpdateRequired.updateNotAvailableFromLLM.description", {
+                deviceName,
+              })}
         </Text>
         {usbFwUpdateActivated ? (
           <ActionContainer marginBottom={0} marginTop={32}>
@@ -854,13 +743,7 @@ export function renderDeviceNotOnboarded({
       <Text variant="body" color="neutral.c70" textAlign="center" mt={4} mx={4}>
         {t("DeviceAction.deviceNotOnboarded.description", { deviceName })}
       </Text>
-      <Button
-        type="main"
-        outline={false}
-        onPress={navigateToOnboarding}
-        mt={7}
-        alignSelf="stretch"
-      >
+      <Button type="main" outline={false} onPress={navigateToOnboarding} mt={7} alignSelf="stretch">
         {t("DeviceAction.button.openOnboarding")}
       </Button>
     </Wrapper>
@@ -883,9 +766,7 @@ export function renderConnectYourDevice({
   return (
     <Wrapper>
       <AnimationContainer
-        withConnectDeviceHeight={
-          ![DeviceModelId.blue, DeviceModelId.stax].includes(device.modelId)
-        }
+        withConnectDeviceHeight={![DeviceModelId.blue, DeviceModelId.stax].includes(device.modelId)}
       >
         <Animation
           source={getDeviceAnimation({
@@ -895,9 +776,7 @@ export function renderConnectYourDevice({
           })}
         />
       </AnimationContainer>
-      {device.deviceName && (
-        <ConnectDeviceNameText>{device.deviceName}</ConnectDeviceNameText>
-      )}
+      {device.deviceName && <ConnectDeviceNameText>{device.deviceName}</ConnectDeviceNameText>}
       <TitleText>
         {t(
           isLocked || unresponsive
@@ -976,9 +855,7 @@ export function renderSecureTransferDeviceConfirmation({
   return (
     <Wrapper>
       <AnimationContainer>
-        <Animation
-          source={getDeviceAnimation({ device, key: "sign", theme })}
-        />
+        <Animation source={getDeviceAnimation({ device, key: "sign", theme })} />
       </AnimationContainer>
       <TitleText>{t(`DeviceAction.${exchangeTypeName}.title`)}</TitleText>
       <Alert type="primary" learnMoreUrl={urls.swap.learnMore}>
@@ -1000,10 +877,7 @@ export function LoadingAppInstall({
   const currency = request?.currency || request?.account?.currency;
   const appName = request?.appName || currency?.managerAppName;
   useEffect(() => {
-    const trackingArgs = [
-      "In-line app install",
-      { appName, flow: analyticsPropertyFlow },
-    ] as const;
+    const trackingArgs = ["In-line app install", { appName, flow: analyticsPropertyFlow }] as const;
     track(...trackingArgs);
   }, [appName, analyticsPropertyFlow]);
 
@@ -1036,9 +910,7 @@ export function renderWarningOutdated({
         </Circle>
       </IconContainer>
       <TitleText>{t("DeviceAction.outdated")}</TitleText>
-      <DescriptionText>
-        {t("DeviceAction.outdatedDesc", { appName })}
-      </DescriptionText>
+      <DescriptionText>{t("DeviceAction.outdatedDesc", { appName })}</DescriptionText>
       <ActionContainer>
         <StyledButton
           event="DeviceActionWarningOutdatedOpenManager"
@@ -1064,9 +936,7 @@ export const renderBootloaderStep = ({
 }: RawProps & { onAutoRepair: () => void }) => (
   <Wrapper>
     <TitleText>{t("DeviceAction.deviceInBootloader.title")}</TitleText>
-    <DescriptionText>
-      {t("DeviceAction.deviceInBootloader.description")}
-    </DescriptionText>
+    <DescriptionText>{t("DeviceAction.deviceInBootloader.description")}</DescriptionText>
     <Button
       mt={4}
       type="color"
@@ -1147,29 +1017,17 @@ const ImageLoadingGeneric: React.FC<{
       alignSelf="stretch"
     >
       <Flex {...StyleSheet.absoluteFillObject}>
-        <Text
-          textAlign="center"
-          variant="h4"
-          fontWeight="semiBold"
-          mb={8}
-          alignSelf="stretch"
-        >
+        <Text textAlign="center" variant="h4" fontWeight="semiBold" mb={8} alignSelf="stretch">
           {title}
         </Text>
       </Flex>
       <Flex flexDirection={"column"} alignItems="center" alignSelf="stretch">
         {lottieSource ? (
-          <FramedImageWithLottieWithContext
-            loadingProgress={progress}
-            lottieSource={lottieSource}
-          >
+          <FramedImageWithLottieWithContext loadingProgress={progress} lottieSource={lottieSource}>
             {children}
           </FramedImageWithLottieWithContext>
         ) : (
-          <FramedImageWithContext
-            loadingProgress={progress}
-            frameConfig={transferConfig}
-          >
+          <FramedImageWithContext loadingProgress={progress} frameConfig={transferConfig}>
             {children}
           </FramedImageWithContext>
         )}
@@ -1178,15 +1036,11 @@ const ImageLoadingGeneric: React.FC<{
   );
 };
 
-export const renderImageLoadRequested = ({
-  t,
-  device,
-}: RawProps & { device: Device }) => {
+export const renderImageLoadRequested = ({ t, device }: RawProps & { device: Device }) => {
   return (
     <ImageLoadingGeneric
       title={t("customImage.allowPreview", {
-        productName:
-          device.deviceName || getDeviceModel(device.modelId)?.productName,
+        productName: device.deviceName || getDeviceModel(device.modelId)?.productName,
       })}
       lottieSource={allowConnection}
       progress={0}
@@ -1202,12 +1056,9 @@ export const renderLoadingImage = ({
   return (
     <ImageLoadingGeneric
       title={t(
-        progress > 0.9
-          ? "customImage.loadingPictureAlmostOver"
-          : "customImage.loadingPicture",
+        progress > 0.9 ? "customImage.loadingPictureAlmostOver" : "customImage.loadingPicture",
         {
-          productName:
-            device.deviceName || getDeviceModel(device.modelId)?.productName,
+          productName: device.deviceName || getDeviceModel(device.modelId)?.productName,
         },
       )}
       progress={progress}
@@ -1215,15 +1066,11 @@ export const renderLoadingImage = ({
   );
 };
 
-export const renderImageCommitRequested = ({
-  t,
-  device,
-}: RawProps & { device: Device }) => {
+export const renderImageCommitRequested = ({ t, device }: RawProps & { device: Device }) => {
   return (
     <ImageLoadingGeneric
       title={t("customImage.commitRequested", {
-        productName:
-          device.deviceName || getDeviceModel(device.modelId)?.productName,
+        productName: device.deviceName || getDeviceModel(device.modelId)?.productName,
       })}
       lottieSource={confirmLockscreen}
       progress={0.89} // hardcoded value to not have the image overflowing the "confirm button" in the lottie

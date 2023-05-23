@@ -4,7 +4,7 @@ const mockDate = new Date("2020-01-01");
 jest.useFakeTimers().setSystemTime(mockDate);
 describe("getRefreshTime", () => {
   it("returns default refresh time when no rates provided", () => {
-    expect(getRefreshTime(undefined)).toEqual(60000);
+    expect(getRefreshTime(undefined)).toBe(60000);
   });
   it("returns the default refresh time when no rates have an expirationTime", () => {
     expect(
@@ -13,7 +13,7 @@ describe("getRefreshTime", () => {
           rateId: "1",
         } as ExchangeRate,
       ]),
-    ).toEqual(60000);
+    ).toBe(60000);
   });
   it("returns the a refresh time that is the earliest expirationTime in the list of rates if it's under 60s", () => {
     const mockTimeSinceEpoch = mockDate.getTime();
@@ -31,7 +31,7 @@ describe("getRefreshTime", () => {
           rateId: "3",
         },
       ] as ExchangeRate[]),
-    ).toEqual(58000);
+    ).toBe(58000);
   });
   it("returns 60s when the earliest expirationTime in the list of rates is over 60s", () => {
     const mockTimeSinceEpoch = mockDate.getTime();
@@ -49,6 +49,6 @@ describe("getRefreshTime", () => {
           rateId: "3",
         },
       ] as ExchangeRate[]),
-    ).toEqual(60000);
+    ).toBe(60000);
   });
 });

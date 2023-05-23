@@ -25,16 +25,9 @@ const hitSlop = {
   top: 8,
 };
 
-export default function DeviceName({
-  device,
-  initialDeviceName,
-  disabled,
-  deviceInfo,
-}: Props) {
+export default function DeviceName({ device, initialDeviceName, disabled, deviceInfo }: Props) {
   const navigation = useNavigation();
-  const savedName = useSelector(
-    deviceNameByDeviceIdSelectorCreator(device.deviceId),
-  );
+  const savedName = useSelector(deviceNameByDeviceIdSelectorCreator(device.deviceId));
   const productName = device
     ? getDeviceModel(device.modelId).productName || device.modelId
     : "Ledger Device";
@@ -66,11 +59,7 @@ export default function DeviceName({
         {displayedName}
       </Text>
       {(id === DeviceModelId.nanoX || id === DeviceModelId.stax) && (
-        <TouchableOpacity
-          onPress={onPress}
-          disabled={disabled}
-          hitSlop={hitSlop}
-        >
+        <TouchableOpacity onPress={onPress} disabled={disabled} hitSlop={hitSlop}>
           <Flex
             ml={3}
             backgroundColor={"palette.primary.c30"}

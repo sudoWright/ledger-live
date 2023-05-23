@@ -1,10 +1,4 @@
-import React, {
-  ComponentType,
-  ReactElement,
-  ReactNode,
-  useCallback,
-  useState,
-} from "react";
+import React, { ComponentType, ReactElement, ReactNode, useCallback, useState } from "react";
 import { AccountLike, Account } from "@ledgerhq/types-live";
 import { CryptoCurrency, TokenCurrency } from "@ledgerhq/types-cryptoassets";
 import { Box } from "@ledgerhq/native-ui";
@@ -85,23 +79,20 @@ export const FabButtonBarProvider = ({
   children: (value: { quickActions: ActionButtonProps[] }) => ReactNode;
 }) => {
   const { track } = useAnalytics();
-  const [pressedDisabledAction, setPressedDisabledAction] = useState<
-    ActionButtonEvent | undefined
-  >(undefined);
-  const [isDisabledActionModalOpened, setIsDisabledActionModalOpened] =
-    useState(false);
-  const [infoModalProps, setInfoModalProps] = useState<
-    ActionButtonEventProps | undefined
-  >(undefined);
+  const [pressedDisabledAction, setPressedDisabledAction] = useState<ActionButtonEvent | undefined>(
+    undefined,
+  );
+  const [isDisabledActionModalOpened, setIsDisabledActionModalOpened] = useState(false);
+  const [infoModalProps, setInfoModalProps] = useState<ActionButtonEventProps | undefined>(
+    undefined,
+  );
   const [isModalInfoOpened, setIsModalInfoOpened] = useState<boolean>();
 
   const navigation = useNavigation();
 
   const onNavigate = useCallback(
     (name: string, options?: object) => {
-      (
-        navigation as StackNavigationProp<{ [key: string]: object | undefined }>
-      ).navigate(name, {
+      (navigation as StackNavigationProp<{ [key: string]: object | undefined }>).navigate(name, {
         ...options,
         params: {
           ...(options ? (options as { params: object }).params : {}),
@@ -114,14 +105,7 @@ export const FabButtonBarProvider = ({
 
   const onPress = useCallback(
     (data: Omit<ActionButtonEvent, "label" | "Icon">) => {
-      const {
-        navigationParams,
-        confirmModalProps,
-        linkUrl,
-        event,
-        eventProperties,
-        id,
-      } = data;
+      const { navigationParams, confirmModalProps, linkUrl, event, eventProperties, id } = data;
 
       if (!confirmModalProps) {
         if (event) {
@@ -183,9 +167,7 @@ export const FabButtonBarProvider = ({
       )}
       {isModalInfoOpened && infoModalProps && (
         <InfoModal
-          {...(infoModalProps.confirmModalProps
-            ? infoModalProps.confirmModalProps
-            : {})}
+          {...(infoModalProps.confirmModalProps ? infoModalProps.confirmModalProps : {})}
           onContinue={onContinue}
           onClose={onClose}
           isOpened={isModalInfoOpened}

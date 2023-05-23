@@ -27,10 +27,7 @@ export function init(port = 8099) {
 }
 
 async function onMessage(event: { data: unknown }) {
-  invariant(
-    typeof event.data === "string",
-    "[E2E Bridge Client]: Message data must be string",
-  );
+  invariant(typeof event.data === "string", "[E2E Bridge Client]: Message data must be string");
   const msg = JSON.parse(event.data);
   invariant(msg.type, "[E2E Bridge Client]: type is missing");
 

@@ -25,9 +25,7 @@ type Props = {
   status: TransactionStatus;
   bridgePending: boolean;
   updateTransaction: (updater: any) => void;
-  mapStrategies?: (
-    a: FeeStrategy,
-  ) => FeeStrategy & {
+  mapStrategies?: (a: FeeStrategy) => FeeStrategy & {
     [x: string]: any;
   };
   trackProperties?: object;

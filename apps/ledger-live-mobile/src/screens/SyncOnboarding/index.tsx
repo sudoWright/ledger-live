@@ -1,23 +1,7 @@
-import React, {
-  useEffect,
-  useState,
-  useCallback,
-  useMemo,
-  ReactNode,
-  useRef,
-} from "react";
+import React, { useEffect, useState, useCallback, useMemo, ReactNode, useRef } from "react";
 import type { StackScreenProps } from "@react-navigation/stack";
-import {
-  Flex,
-  VerticalTimeline,
-  Text,
-  ContinueOnDevice,
-  Divider,
-} from "@ledgerhq/native-ui";
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { Flex, VerticalTimeline, Text, ContinueOnDevice, Divider } from "@ledgerhq/native-ui";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useOnboardingStatePolling } from "@ledgerhq/live-common/onboarding/hooks/useOnboardingStatePolling";
 import {
   OnboardingStep as DeviceOnboardingStep,
@@ -67,10 +51,7 @@ type Step = {
 };
 
 export type SyncOnboardingCompanionProps = CompositeScreenProps<
-  StackScreenProps<
-    SyncOnboardingStackParamList,
-    ScreenName.SyncOnboardingCompanion
-  >,
+  StackScreenProps<SyncOnboardingStackParamList, ScreenName.SyncOnboardingCompanion>,
   CompositeScreenProps<
     StackScreenProps<BaseNavigatorStackParamList>,
     StackScreenProps<RootStackParamList>
@@ -104,30 +85,19 @@ const ContinueOnDeviceWithAnim: React.FC<{
   withTopDivider?: boolean;
 }> = ({ text, withTopDivider }) => {
   // TODO: when lotties are available, move this component to its own file and use a different lottie for each deviceModelId, as Icon prop
-  return (
-    <ContinueOnDevice
-      Icon={ContinueOnStax}
-      text={text}
-      withTopDivider={withTopDivider}
-    />
-  );
+  return <ContinueOnDevice Icon={ContinueOnStax} text={text} withTopDivider={withTopDivider} />;
 };
 
-export const SyncOnboarding = ({
-  navigation,
-  route,
-}: SyncOnboardingCompanionProps) => {
+export const SyncOnboarding = ({ navigation, route }: SyncOnboardingCompanionProps) => {
   const { t } = useTranslation();
   const dispatchRedux = useDispatch();
   const deviceInitialApps = useFeature("deviceInitialApps");
   const { device } = route.params;
 
-  const productName =
-    getDeviceModel(device.modelId).productName || device.modelId;
+  const productName = getDeviceModel(device.modelId).productName || device.modelId;
   const deviceName = device.deviceName || productName;
 
-  const initialAppsToInstall =
-    deviceInitialApps?.params?.apps || fallbackDefaultAppsToInstall;
+  const initialAppsToInstall = deviceInitialApps?.params?.apps || fallbackDefaultAppsToInstall;
 
   const [companionStepKey, setCompanionStepKey] = useState<CompanionStepKey>(
     CompanionStepKey.Paired,
@@ -171,23 +141,17 @@ export const SyncOnboarding = ({
     });
 
   const [stopPolling, setStopPolling] = useState<boolean>(false);
-  const [pollingPeriodMs, setPollingPeriodMs] = useState<number>(
-    normalPollingPeriodMs,
-  );
+  const [pollingPeriodMs, setPollingPeriodMs] = useState<number>(normalPollingPeriodMs);
 
-  const [resyncOverlayDisplayDelayMs, setResyncOverlayDisplayDelayMs] =
-    useState<number>(normalResyncOverlayDisplayDelayMs);
-  const [desyncTimeoutMs, setDesyncTimeoutMs] = useState<number>(
-    normalDesyncTimeoutMs,
+  const [resyncOverlayDisplayDelayMs, setResyncOverlayDisplayDelayMs] = useState<number>(
+    normalResyncOverlayDisplayDelayMs,
   );
+  const [desyncTimeoutMs, setDesyncTimeoutMs] = useState<number>(normalDesyncTimeoutMs);
 
   const desyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const readyRedirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
+  const readyRedirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [isDesyncOverlayOpen, setIsDesyncOverlayOpen] =
-    useState<boolean>(false);
+  const [isDesyncOverlayOpen, setIsDesyncOverlayOpen] = useState<boolean>(false);
   const [isDesyncDrawerOpen, setDesyncDrawerOpen] = useState<boolean>(false);
   const [isHelpDrawerOpen, setHelpDrawerOpen] = useState<boolean>(false);
   const [shouldRestoreApps, setShouldRestoreApps] = useState<boolean>(false);
@@ -256,10 +220,7 @@ export const SyncOnboarding = ({
   // Reacts to allowedError from the polling to set or clean the desync timeout
   useEffect(() => {
     if (allowedError) {
-      desyncTimerRef.current = setTimeout(
-        handleDesyncTimedOut,
-        desyncTimeoutMs,
-      );
+      desyncTimerRef.current = setTimeout(handleDesyncTimedOut, desyncTimeoutMs);
       setIsDesyncOverlayOpen(true);
       // Accelerates the polling to resync as fast as possible with the device
       setPollingPeriodMs(shortPollingPeriodMs);
@@ -291,10 +252,9 @@ export const SyncOnboarding = ({
     // - the user came to the sync onboarding with an already seeded device: onboarding flag `WelcomeScreen1`
     if (
       deviceOnboardingState?.isOnboarded &&
-      [
-        DeviceOnboardingStep.Ready,
-        DeviceOnboardingStep.WelcomeScreen1,
-      ].includes(deviceOnboardingState?.currentOnboardingStep)
+      [DeviceOnboardingStep.Ready, DeviceOnboardingStep.WelcomeScreen1].includes(
+        deviceOnboardingState?.currentOnboardingStep,
+      )
     ) {
       setCompanionStepKey(CompanionStepKey.SoftwareCheck);
       return;
@@ -348,19 +308,15 @@ export const SyncOnboarding = ({
   useEffect(() => {
     if (
       deviceOnboardingState?.seedPhraseType &&
-      [
-        DeviceOnboardingStep.NewDeviceConfirming,
-        DeviceOnboardingStep.RestoreSeed,
-      ].includes(deviceOnboardingState?.currentOnboardingStep)
+      [DeviceOnboardingStep.NewDeviceConfirming, DeviceOnboardingStep.RestoreSeed].includes(
+        deviceOnboardingState?.currentOnboardingStep,
+      )
     ) {
       const nbOfSeedWords = fromSeedPhraseTypeToNbOfSeedWords.get(
         deviceOnboardingState.seedPhraseType,
       );
 
-      if (
-        nbOfSeedWords &&
-        deviceOnboardingState?.currentSeedWordIndex >= nbOfSeedWords - 2
-      ) {
+      if (nbOfSeedWords && deviceOnboardingState?.currentSeedWordIndex >= nbOfSeedWords - 2) {
         setResyncOverlayDisplayDelayMs(longResyncOverlayDisplayDelayMs);
         setDesyncTimeoutMs(longDesyncTimeoutMs);
       }
@@ -408,9 +364,7 @@ export const SyncOnboarding = ({
           renderBody: () => (
             <>
               <TrackScreen category="Set up Ledger Stax: Step 1 device paired" />
-              <BodyText>
-                {t("syncOnboarding.pairingStep.description", { productName })}
-              </BodyText>
+              <BodyText>{t("syncOnboarding.pairingStep.description", { productName })}</BodyText>
               <ContinueOnDeviceWithAnim
                 deviceModelId={device.modelId}
                 text={t("syncOnboarding.pairingStep.continueOnDevice", {
@@ -427,9 +381,7 @@ export const SyncOnboarding = ({
           renderBody: () => (
             <Flex>
               <TrackScreen category="Set up Ledger Stax: Step 2 PIN" />
-              <BodyText>
-                {t("syncOnboarding.pinStep.description", { productName })}
-              </BodyText>
+              <BodyText>{t("syncOnboarding.pinStep.description", { productName })}</BodyText>
               <ContinueOnDeviceWithAnim
                 deviceModelId={device.modelId}
                 text={t("syncOnboarding.pinStep.continueOnDevice", {
@@ -453,11 +405,7 @@ export const SyncOnboarding = ({
                       productName,
                     })}
                   </BodyText>
-                  <Stories
-                    instanceID={StorylyInstanceID.recoverySeed}
-                    vertical
-                    keepOriginalOrder
-                  />
+                  <Stories instanceID={StorylyInstanceID.recoverySeed} vertical keepOriginalOrder />
                   <ContinueOnDeviceWithAnim
                     deviceModelId={device.modelId}
                     text={t("syncOnboarding.seedStep.newSeedContinueOnDevice", {
@@ -467,35 +415,24 @@ export const SyncOnboarding = ({
                 </Flex>
               ) : seedPathStatus === "choice_restore_direct_or_recover" ? (
                 <Flex>
-                  <SubtitleText>
-                    {t("syncOnboarding.seedStep.restoreChoiceSRPTitle")}
-                  </SubtitleText>
-                  <BodyText>
-                    {t("syncOnboarding.seedStep.restoreChoiceSRPDescription")}
-                  </BodyText>
+                  <SubtitleText>{t("syncOnboarding.seedStep.restoreChoiceSRPTitle")}</SubtitleText>
+                  <BodyText>{t("syncOnboarding.seedStep.restoreChoiceSRPDescription")}</BodyText>
                   <Divider text={t("common.or")} my={6} />
                   <SubtitleText>
                     {t("syncOnboarding.seedStep.restoreChoiceRecoverTitle")}
                   </SubtitleText>
                   <BodyText>
-                    {t(
-                      "syncOnboarding.seedStep.restoreChoiceRecoverDescription",
-                    )}
+                    {t("syncOnboarding.seedStep.restoreChoiceRecoverDescription")}
                   </BodyText>
                   <ContinueOnDeviceWithAnim
                     deviceModelId={device.modelId}
-                    text={t(
-                      "syncOnboarding.seedStep.restoreChoiceContinueOnDevice",
-                      {
-                        productName,
-                      },
-                    )}
+                    text={t("syncOnboarding.seedStep.restoreChoiceContinueOnDevice", {
+                      productName,
+                    })}
                   />
                 </Flex>
               ) : seedPathStatus === "restore_seed" ? (
-                <BodyText>
-                  {t("syncOnboarding.seedStep.restoreSeed", { productName })}
-                </BodyText>
+                <BodyText>{t("syncOnboarding.seedStep.restoreSeed", { productName })}</BodyText>
               ) : seedPathStatus === "recover_seed" ? (
                 <BodyText>{t("syncOnboarding.seedStep.recoverSeed")}</BodyText>
               ) : (
@@ -507,12 +444,9 @@ export const SyncOnboarding = ({
                   </BodyText>
                   <ContinueOnDeviceWithAnim
                     deviceModelId={device.modelId}
-                    text={t(
-                      "syncOnboarding.seedStep.selectionContinueOnDevice",
-                      {
-                        productName,
-                      },
-                    )}
+                    text={t("syncOnboarding.seedStep.selectionContinueOnDevice", {
+                      productName,
+                    })}
                   />
                 </Flex>
               )}
@@ -583,41 +517,24 @@ export const SyncOnboarding = ({
       header: () => (
         <>
           <SafeAreaView edges={["top", "left", "right"]}>
-            <Flex
-              my={5}
-              flexDirection="row"
-              justifyContent="space-between"
-              alignItems="center"
-            >
+            <Flex my={5} flexDirection="row" justifyContent="space-between" alignItems="center">
               <Flex ml={6}>
                 <LanguageSelect device={device} productName={productName} />
               </Flex>
               <NavigationHeaderCloseButton />
             </Flex>
           </SafeAreaView>
-          <PlainOverlay
-            isOpen={isDesyncOverlayOpen}
-            delay={resyncOverlayDisplayDelayMs}
-          />
+          <PlainOverlay isOpen={isDesyncOverlayOpen} delay={resyncOverlayDisplayDelayMs} />
         </>
       ),
     });
-  }, [
-    device,
-    isDesyncOverlayOpen,
-    navigation,
-    productName,
-    resyncOverlayDisplayDelayMs,
-  ]);
+  }, [device, isDesyncOverlayOpen, navigation, productName, resyncOverlayDisplayDelayMs]);
 
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
     <>
-      <HelpDrawer
-        isOpen={isHelpDrawerOpen}
-        onClose={() => setHelpDrawerOpen(false)}
-      />
+      <HelpDrawer isOpen={isHelpDrawerOpen} onClose={() => setHelpDrawerOpen(false)} />
       <DesyncDrawer
         isOpen={isDesyncDrawerOpen}
         onClose={handleDesyncClose}

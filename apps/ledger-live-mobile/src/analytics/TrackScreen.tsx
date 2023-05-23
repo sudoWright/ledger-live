@@ -12,12 +12,7 @@ type Props = {
   refreshSource?: boolean;
 };
 
-export default function TrackScreen({
-  category,
-  name,
-  refreshSource = true,
-  ...props
-}: Props) {
+export default function TrackScreen({ category, name, refreshSource = true, ...props }: Props) {
   const isFocused = useIsFocused();
   const isFocusedRef = useRef<boolean>();
 
@@ -28,9 +23,7 @@ export default function TrackScreen({
       if (isFocusedRef.current) {
         if (refreshSource) {
           previousRouteNameRef.current = currentRouteNameRef.current;
-          currentRouteNameRef.current = `${
-            category + (name ? ` ${name}` : "")
-          }`;
+          currentRouteNameRef.current = `${category + (name ? ` ${name}` : "")}`;
         } else {
           previousRouteNameRef.current = currentRouteNameRef.current;
         }

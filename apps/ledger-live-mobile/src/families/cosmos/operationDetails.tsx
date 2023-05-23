@@ -1,10 +1,7 @@
 import React, { useCallback } from "react";
 import { Linking } from "react-native";
 import { useTranslation } from "react-i18next";
-import {
-  getDefaultExplorerView,
-  getAddressExplorer,
-} from "@ledgerhq/live-common/explorers";
+import { getDefaultExplorerView, getAddressExplorer } from "@ledgerhq/live-common/explorers";
 import type { Account, OperationType, Operation } from "@ledgerhq/types-live";
 import { useCosmosFamilyPreloadData } from "@ledgerhq/live-common/families/cosmos/react";
 import { formatCurrencyUnit } from "@ledgerhq/live-common/currencies/index";
@@ -16,19 +13,11 @@ import cryptoFactory from "@ledgerhq/live-common/families/cosmos/chain/chain";
 import Section from "../../screens/OperationDetails/Section";
 import { discreetModeSelector, localeSelector } from "../../reducers/settings";
 
-function getURLFeesInfo(
-  op: Operation,
-  currencyId: string,
-): string | null | undefined {
-  return op.fee.gt(200000)
-    ? cryptoFactory(currencyId).stakingDocUrl
-    : undefined;
+function getURLFeesInfo(op: Operation, currencyId: string): string | null | undefined {
+  return op.fee.gt(200000) ? cryptoFactory(currencyId).stakingDocUrl : undefined;
 }
 
-function getURLWhatIsThis(
-  op: Operation,
-  currencyId: string,
-): string | null | undefined {
+function getURLWhatIsThis(op: Operation, currencyId: string): string | null | undefined {
   return op.type !== "IN" && op.type !== "OUT"
     ? cryptoFactory(currencyId).stakingDocUrl
     : undefined;
@@ -50,14 +39,10 @@ function OperationDetailsExtra({ extra, type, account }: Props) {
   const locale = useSelector(localeSelector);
   const unit = getAccountUnit(account);
   const currencyId = account.currency.id;
-  const { validators: cosmosValidators } =
-    useCosmosFamilyPreloadData(currencyId);
+  const { validators: cosmosValidators } = useCosmosFamilyPreloadData(currencyId);
   const redirectAddressCreator = useCallback(
     address => () => {
-      const url = getAddressExplorer(
-        getDefaultExplorerView(account.currency),
-        address,
-      );
+      const url = getAddressExplorer(getDefaultExplorerView(account.currency), address);
       if (url) Linking.openURL(url);
     },
     [account],
@@ -72,31 +57,20 @@ function OperationDetailsExtra({ extra, type, account }: Props) {
       const formattedValidator = cosmosValidators.find(
         v => v.validatorAddress === validator.address,
       );
-      const formattedAmount = formatCurrencyUnit(
-        unit,
-        BigNumber(validator.amount),
-        {
-          disableRounding: true,
-          alwaysShowSign: false,
-          showCode: true,
-          discreet,
-          locale,
-        },
-      );
+      const formattedAmount = formatCurrencyUnit(unit, BigNumber(validator.amount), {
+        disableRounding: true,
+        alwaysShowSign: false,
+        showCode: true,
+        discreet,
+        locale,
+      });
       ret = (
         <>
           <Section
             title={t("operationDetails.extra.delegatedTo")}
-            value={
-              formattedValidator?.name ??
-              formattedValidator?.validatorAddress ??
-              ""
-            }
+            value={formattedValidator?.name ?? formattedValidator?.validatorAddress ?? ""}
           />
-          <Section
-            title={t("operationDetails.extra.delegatedAmount")}
-            value={formattedAmount}
-          />
+          <Section title={t("operationDetails.extra.delegatedAmount")} value={formattedAmount} />
         </>
       );
       break;
@@ -109,17 +83,13 @@ function OperationDetailsExtra({ extra, type, account }: Props) {
       const formattedValidator = cosmosValidators.find(
         v => v.validatorAddress === validator.address,
       );
-      const formattedAmount = formatCurrencyUnit(
-        unit,
-        BigNumber(validator.amount),
-        {
-          disableRounding: true,
-          alwaysShowSign: false,
-          showCode: true,
-          discreet,
-          locale,
-        },
-      );
+      const formattedAmount = formatCurrencyUnit(unit, BigNumber(validator.amount), {
+        disableRounding: true,
+        alwaysShowSign: false,
+        showCode: true,
+        discreet,
+        locale,
+      });
       ret = (
         <>
           <Section
@@ -129,10 +99,7 @@ function OperationDetailsExtra({ extra, type, account }: Props) {
               redirectAddressCreator(validator.address);
             }}
           />
-          <Section
-            title={t("operationDetails.extra.undelegatedAmount")}
-            value={formattedAmount}
-          />
+          <Section title={t("operationDetails.extra.undelegatedAmount")} value={formattedAmount} />
         </>
       );
       break;
@@ -148,43 +115,30 @@ function OperationDetailsExtra({ extra, type, account }: Props) {
       const formattedSourceValidator = cosmosValidators.find(
         v => v.validatorAddress === sourceValidator,
       );
-      const formattedAmount = formatCurrencyUnit(
-        unit,
-        BigNumber(validator.amount),
-        {
-          disableRounding: true,
-          alwaysShowSign: false,
-          showCode: true,
-          discreet,
-          locale,
-        },
-      );
+      const formattedAmount = formatCurrencyUnit(unit, BigNumber(validator.amount), {
+        disableRounding: true,
+        alwaysShowSign: false,
+        showCode: true,
+        discreet,
+        locale,
+      });
       ret = (
         <>
           <Section
             title={t("operationDetails.extra.redelegatedFrom")}
-            value={
-              formattedSourceValidator
-                ? formattedSourceValidator.name
-                : sourceValidator
-            }
+            value={formattedSourceValidator ? formattedSourceValidator.name : sourceValidator}
             onPress={() => {
               redirectAddressCreator(sourceValidator);
             }}
           />
           <Section
             title={t("operationDetails.extra.redelegatedTo")}
-            value={
-              formattedValidator ? formattedValidator.name : validator.address
-            }
+            value={formattedValidator ? formattedValidator.name : validator.address}
             onPress={() => {
               redirectAddressCreator(validator.address);
             }}
           />
-          <Section
-            title={t("operationDetails.extra.redelegatedAmount")}
-            value={formattedAmount}
-          />
+          <Section title={t("operationDetails.extra.redelegatedAmount")} value={formattedAmount} />
         </>
       );
       break;
@@ -218,9 +172,7 @@ function OperationDetailsExtra({ extra, type, account }: Props) {
   return (
     <>
       {ret}
-      {extra.memo && (
-        <Section title={t("operationDetails.extra.memo")} value={extra.memo} />
-      )}
+      {extra.memo && <Section title={t("operationDetails.extra.memo")} value={extra.memo} />}
     </>
   );
 }

@@ -1,8 +1,5 @@
 import type { SignedOperation } from "@ledgerhq/types-live";
-import type {
-  CryptoCurrency,
-  TokenCurrency,
-} from "@ledgerhq/types-cryptoassets";
+import type { CryptoCurrency, TokenCurrency } from "@ledgerhq/types-cryptoassets";
 import type { Transaction as WalletAPITransaction } from "@ledgerhq/wallet-api-core";
 import type { Transaction } from "../generated/types";
 
@@ -68,18 +65,15 @@ export type WalletAPISupportedCurrency = CryptoCurrency | TokenCurrency;
 
 export type GetWalletAPITransactionSignFlowInfos<
   T extends WalletAPITransaction,
-  U extends Transaction
+  U extends Transaction,
 > = (tx: T) => {
   canEditFees: boolean;
   hasFeesProvided: boolean;
   liveTx: Partial<U>;
 };
 
-export type AreFeesProvided<T extends WalletAPITransaction> = (
-  tx: T
-) => boolean;
+export type AreFeesProvided<T extends WalletAPITransaction> = (tx: T) => boolean;
 
-export type ConvertToLiveTransaction<
-  T extends WalletAPITransaction,
-  U extends Transaction
-> = (tx: T) => Partial<U>;
+export type ConvertToLiveTransaction<T extends WalletAPITransaction, U extends Transaction> = (
+  tx: T,
+) => Partial<U>;

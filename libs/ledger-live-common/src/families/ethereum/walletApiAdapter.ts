@@ -8,13 +8,13 @@ import { Transaction } from "./types";
 
 const CAN_EDIT_FEES = true;
 
-const areFeesProvided: AreFeesProvided<WalletAPIEthereumTransaction> = (tx) =>
+const areFeesProvided: AreFeesProvided<WalletAPIEthereumTransaction> = tx =>
   !!(tx.gasLimit || tx.gasPrice);
 
 const convertToLiveTransaction: ConvertToLiveTransaction<
   WalletAPIEthereumTransaction,
   Transaction
-> = (tx) => {
+> = tx => {
   const hasFeesProvided = areFeesProvided(tx);
 
   const { gasLimit, ...restTx } = tx;
@@ -33,7 +33,7 @@ const convertToLiveTransaction: ConvertToLiveTransaction<
 const getWalletAPITransactionSignFlowInfos: GetWalletAPITransactionSignFlowInfos<
   WalletAPIEthereumTransaction,
   Transaction
-> = (tx) => {
+> = tx => {
   return {
     canEditFees: CAN_EDIT_FEES,
     liveTx: convertToLiveTransaction(tx),

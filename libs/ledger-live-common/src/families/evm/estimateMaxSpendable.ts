@@ -4,16 +4,19 @@ import { prepareTransaction } from "./prepareTransaction";
 import { createTransaction } from "./createTransaction";
 import { getMainAccount } from "../../account";
 
-export const estimateMaxSpendable: AccountBridge<EvmTransaction>["estimateMaxSpendable"] =
-  async ({ account, parentAccount, transaction }) => {
-    const mainAccount = getMainAccount(account, parentAccount);
-    const estimatedTx = {
-      ...createTransaction(mainAccount),
-      ...transaction,
-      useAllAmount: true,
-    } as EvmTransaction;
+export const estimateMaxSpendable: AccountBridge<EvmTransaction>["estimateMaxSpendable"] = async ({
+  account,
+  parentAccount,
+  transaction,
+}) => {
+  const mainAccount = getMainAccount(account, parentAccount);
+  const estimatedTx = {
+    ...createTransaction(mainAccount),
+    ...transaction,
+    useAllAmount: true,
+  } as EvmTransaction;
 
-    const { amount } = await prepareTransaction(mainAccount, estimatedTx);
+  const { amount } = await prepareTransaction(mainAccount, estimatedTx);
 
-    return amount;
-  };
+  return amount;
+};

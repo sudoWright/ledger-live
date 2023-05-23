@@ -7,6 +7,7 @@ const AccountsIllustration = ({ size = 130 }: { size: number }) => (
     viewBox="0 0 270 130"
     fill="none"
   >
+    {/* eslint-disable react/no-unknown-property */}
     <mask
       id="mask0"
       mask-type="alpha"
@@ -18,6 +19,7 @@ const AccountsIllustration = ({ size = 130 }: { size: number }) => (
     >
       <rect width="270" height="130" fill="#C4C4C4" />
     </mask>
+    {/* eslint-enable react/no-unknown-property */}
     <g mask="url(#mask0)">
       <path
         d="M63.1322 84.9759C63.1323 83.7127 64.0179 82.1767 65.1118 81.5425L129.056 44.4712C129.523 44.2006 129.975 44.1285 130.333 44.2677L133.314 45.427C133.795 45.6137 134.057 46.1611 134.022 46.9034L131.559 98.9294C131.501 100.154 130.661 101.579 129.628 102.206L66.9104 140.227C66.3431 140.571 65.7969 140.621 65.41 140.366L63.6628 139.21C63.3205 138.983 63.1302 138.535 63.1303 137.956L63.1322 84.9759Z"

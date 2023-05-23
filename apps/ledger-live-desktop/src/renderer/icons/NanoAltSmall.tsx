@@ -7,6 +7,7 @@ const NanoAltSmall = ({ size, color = "currentColor" }: { size: number; color?: 
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
+    {/* eslint-disable react/no-unknown-property */}
     <mask
       id="mask0"
       mask-type="alpha"
@@ -25,6 +26,7 @@ const NanoAltSmall = ({ size, color = "currentColor" }: { size: number; color?: 
         stroke="#142533"
       />
     </mask>
+    {/* eslint-enable react/no-unknown-property */}
     <g mask="url(#mask0)">
       <mask id="path-2-inside-1" fill="white">
         <path d="M7.92244 4.16962C8.14164 3.95042 8.49703 3.95042 8.71623 4.16962L20.3876 15.841C21.7672 17.2206 21.7672 19.4572 20.3876 20.8367C19.0081 22.2163 16.7715 22.2163 15.3919 20.8367L3.72052 9.16533C3.50132 8.94613 3.50132 8.59073 3.72052 8.37153L7.92244 4.16962Z" />

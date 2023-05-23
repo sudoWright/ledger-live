@@ -69,6 +69,6 @@ export const getModalData = (state: State, name: string) =>
 // Exporting reducer
 
 export default handleActions<ModalsState, HandlersPayloads[keyof HandlersPayloads]>(
-  (handlers as unknown) as ModalsHandlers<false>,
+  handlers as unknown as ModalsHandlers<false>,
   state,
 );

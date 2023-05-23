@@ -45,7 +45,7 @@ const ImportImage: React.FC<Props> = ({ setLoading, onResult, onError }) => {
         }
 
         setLoading(true);
-        reader.onloadend = function() {
+        reader.onloadend = function () {
           if (!dead && typeof reader.result === "string")
             onResult({ imageBase64DataUri: reader.result });
         };

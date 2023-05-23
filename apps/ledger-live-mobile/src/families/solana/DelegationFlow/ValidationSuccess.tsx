@@ -18,10 +18,7 @@ import { SolanaDelegationFlowParamList } from "./types";
 import { BaseNavigatorStackParamList } from "../../../components/RootNavigator/types/BaseNavigator";
 
 type Props = BaseComposite<
-  StackNavigatorProps<
-    SolanaDelegationFlowParamList,
-    ScreenName.DelegationValidationSuccess
-  >
+  StackNavigatorProps<SolanaDelegationFlowParamList, ScreenName.DelegationValidationSuccess>
 >;
 
 export default function ValidationSuccess({ navigation, route }: Props) {
@@ -29,9 +26,7 @@ export default function ValidationSuccess({ navigation, route }: Props) {
   const { account } = useSelector(accountScreenSelector(route));
 
   const onClose = useCallback(() => {
-    navigation
-      .getParent<StackNavigatorNavigation<BaseNavigatorStackParamList>>()
-      .pop();
+    navigation.getParent<StackNavigatorNavigation<BaseNavigatorStackParamList>>().pop();
   }, [navigation]);
 
   const goToOperationDetails = useCallback(() => {
@@ -57,9 +52,7 @@ export default function ValidationSuccess({ navigation, route }: Props) {
         onClose={onClose}
         onViewDetails={goToOperationDetails}
         title={<Trans i18nKey={"solana.delegation.broadcastSuccessTitle"} />}
-        description={
-          <Trans i18nKey={"solana.delegation.broadcastSuccessDescription"} />
-        }
+        description={<Trans i18nKey={"solana.delegation.broadcastSuccessDescription"} />}
       />
     </View>
   );

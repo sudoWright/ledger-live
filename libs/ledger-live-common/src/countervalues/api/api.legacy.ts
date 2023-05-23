@@ -1,11 +1,7 @@
 import { findCurrencyByTicker } from "../../currencies";
 import { getEnv } from "../../env";
 import network from "../../network";
-import {
-  magFromTo,
-  formatPerGranularity,
-  formatCounterValueDay,
-} from "../helpers";
+import { magFromTo, formatPerGranularity, formatCounterValueDay } from "../helpers";
 import type { CounterValuesAPI } from "../types";
 
 const baseURL = () => getEnv("LEDGER_COUNTERVALUES_API");
@@ -13,13 +9,13 @@ const baseURL = () => getEnv("LEDGER_COUNTERVALUES_API");
 const legacyReverseRate = (
   from: string,
   to: string,
-  rateMap: Record<string, any>
+  rateMap: Record<string, any>,
 ): Record<string, any> => {
   const r = {};
   const fromC = findCurrencyByTicker(from);
   const toC = findCurrencyByTicker(to);
   if (!fromC || !toC) return {};
-  Object.keys(rateMap).forEach((k) => {
+  Object.keys(rateMap).forEach(k => {
     r[k] = rateMap[k] / magFromTo(fromC, toC);
   });
   return r;
@@ -50,15 +46,11 @@ const api: CounterValuesAPI = {
     const fromLevel = toLevel[from];
     if (!fromLevel || typeof fromLevel !== "object") return {};
     const [key] = Object.keys(fromLevel);
-    const res: Record<string, any> = legacyReverseRate(
-      from,
-      to,
-      fromLevel[key]
-    );
+    const res: Record<string, any> = legacyReverseRate(from, to, fromLevel[key]);
     delete res.latest;
     return res;
   },
-  fetchLatest: async (pairs) => {
+  fetchLatest: async pairs => {
     const { data } = await network({
       method: "POST",
       url: `${baseURL()}/rates/daily`,

@@ -24,9 +24,7 @@ const CustomLockScreen: React.FC<{ device: Device }> = ({ device }) => {
   const [deviceHasImage, setDeviceHasImage] = useState(false);
   const lastSeenCustomImage = useSelector(lastSeenCustomImageSelector);
 
-  const hasCompletedCustomImageFlow = useSelector(
-    hasCompletedCustomImageFlowSelector,
-  );
+  const hasCompletedCustomImageFlow = useSelector(hasCompletedCustomImageFlowSelector);
 
   const { t } = useTranslation();
 
@@ -35,9 +33,7 @@ const CustomLockScreen: React.FC<{ device: Device }> = ({ device }) => {
   }, [lastSeenCustomImage]);
 
   useEffect(() => {
-    withDevice(device.deviceId)(transport =>
-      from(staxFetchImageHash(transport)),
-    )
+    withDevice(device.deviceId)(transport => from(staxFetchImageHash(transport)))
       .toPromise()
       .then(hash => {
         setDeviceHasImage(hash !== "");

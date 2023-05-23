@@ -62,10 +62,7 @@ const getMainActions = (props: getActionsType): getActionsReturnType => {
    * Return the array of actions.
    */
   const navigationParams = delegationEnabled
-    ? [
-        NavigatorName.ElrondDelegationFlow,
-        { screen, params: { account, validators } },
-      ]
+    ? [NavigatorName.ElrondDelegationFlow, { screen, params: { account, validators } }]
     : [
         NavigatorName.NoFundsFlow,
         {

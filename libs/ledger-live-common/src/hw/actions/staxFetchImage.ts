@@ -117,22 +117,15 @@ const reducer = (state: State, e: Event): State => {
 };
 
 export const createAction = (
-  task: (arg0: FetchImageInput) => Observable<FetchImageEvent>
+  task: (arg0: FetchImageInput) => Observable<FetchImageEvent>,
 ): FetchImageAction => {
-  const useHook = (
-    device: Device | null | undefined,
-    request: FetchImageRequest
-  ): State => {
+  const useHook = (device: Device | null | undefined, request: FetchImageRequest): State => {
     const [state, setState] = useState(() => getInitialState(device));
     const deviceSubject = useReplaySubject(device);
 
     useEffect(() => {
-      if (state.imageFetched || state.imageAlreadyBackedUp || state.completed)
-        return;
-      const impl = getImplementation(currentMode)<
-        FetchImageEvent,
-        FetchImageRequest
-      >({
+      if (state.imageFetched || state.imageAlreadyBackedUp || state.completed) return;
+      const impl = getImplementation(currentMode)<FetchImageEvent, FetchImageRequest>({
         deviceSubject,
         task,
         request,
@@ -141,19 +134,13 @@ export const createAction = (
       const sub = impl
         .pipe(
           tap((e: any) => log("actions-fetch-stax-image-event", e.type, e)),
-          scan(reducer, getInitialState())
+          scan(reducer, getInitialState()),
         )
         .subscribe(setState);
       return () => {
         sub.unsubscribe();
       };
-    }, [
-      deviceSubject,
-      request,
-      state.completed,
-      state.imageAlreadyBackedUp,
-      state.imageFetched,
-    ]);
+    }, [deviceSubject, request, state.completed, state.imageAlreadyBackedUp, state.imageFetched]);
 
     return {
       ...state,

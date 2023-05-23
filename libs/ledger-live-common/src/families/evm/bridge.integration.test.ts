@@ -56,10 +56,7 @@ const dataset: DatasetTest<Transaction> = {
               }),
               expectedStatus: (account, _, status) => {
                 return {
-                  amount: BigNumber.max(
-                    account.balance.minus(status.estimatedFees),
-                    0
-                  ),
+                  amount: BigNumber.max(account.balance.minus(status.estimatedFees), 0),
                   errors: {},
                   warnings: {},
                 };

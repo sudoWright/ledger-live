@@ -4,7 +4,6 @@ import { expect } from "@playwright/test";
 import { SettingsPage } from "../../models/SettingsPage";
 import { Layout } from "../../models/Layout";
 import { PostOnboarding } from "../../models/PostOnboarding";
-import { PortfolioPage } from "../../models/PortfolioPage";
 import padStart from "lodash/padStart";
 
 test.use({

@@ -14,7 +14,7 @@ const receive = makeAccountBridgeReceive();
 
 const updateTransaction: AccountBridge<EvmTransaction>["updateTransaction"] = (
   transaction,
-  patch
+  patch,
 ) => {
   return { ...transaction, ...patch } as EvmTransaction;
 };

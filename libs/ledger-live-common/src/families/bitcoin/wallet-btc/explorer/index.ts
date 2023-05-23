@@ -4,11 +4,7 @@ import axios, { AxiosInstance } from "axios";
 import axiosRetry, { isNetworkOrIdempotentRequestError } from "axios-retry";
 import genericPool, { Pool } from "generic-pool";
 import { blockchainBaseURL } from "../../../../explorer";
-import {
-  errorInterceptor,
-  requestInterceptor,
-  responseInterceptor,
-} from "../../../../network";
+import { errorInterceptor, requestInterceptor, responseInterceptor } from "../../../../network";
 import { Address, Block, TX } from "../storage/types";
 import { IExplorer } from "./types";
 
@@ -33,16 +29,11 @@ class BitcoinLikeExplorer implements IExplorer {
     forcedExplorerURI?: string;
   }) {
     const clientParams: AxiosRequestConfig = {
-      baseURL:
-        forcedExplorerURI != null
-          ? forcedExplorerURI
-          : blockchainBaseURL(cryptoCurrency),
+      baseURL: forcedExplorerURI != null ? forcedExplorerURI : blockchainBaseURL(cryptoCurrency),
     };
 
     // not react native
-    if (
-      !(typeof navigator !== "undefined" && navigator.product === "ReactNative")
-    ) {
+    if (!(typeof navigator !== "undefined" && navigator.product === "ReactNative")) {
       // eslint-disable-next-line global-require,@typescript-eslint/no-var-requires
       const https = require("https");
       // uses max 20 keep alive request in parallel
@@ -57,12 +48,11 @@ class BitcoinLikeExplorer implements IExplorer {
     // 3 retries per request
     axiosRetry(client, {
       retries: 3,
-      retryCondition: (e) =>
+      retryCondition: e =>
         isNetworkOrIdempotentRequestError(e) ||
         // workaround for explorers v3 that sometimes returns 4xx instead of 5xx
         (e.code !== "ECONNABORTED" &&
-          (!e.response ||
-            (e.response.status >= 400 && e.response.status <= 499))),
+          (!e.response || (e.response.status >= 400 && e.response.status <= 499))),
     });
     // max 20 requests
     this.client = genericPool.createPool(
@@ -70,7 +60,7 @@ class BitcoinLikeExplorer implements IExplorer {
         create: () => Promise.resolve({ client }),
         destroy: () => Promise.resolve(),
       },
-      { max: 20 }
+      { max: 20 },
     );
 
     if (disableBatchSize) {
@@ -95,9 +85,7 @@ class BitcoinLikeExplorer implements IExplorer {
 
     // TODO add a test for failure (at the sync level)
     const client = await this.client.acquire();
-    const res: { transaction_hash: string; hex: string } = (
-      await client.client.get(url)
-    ).data;
+    const res: { transaction_hash: string; hex: string } = (await client.client.get(url)).data;
     await this.client.release(client);
 
     return res.hex;
@@ -163,7 +151,7 @@ class BitcoinLikeExplorer implements IExplorer {
       batch_size: !this.disableBatchSize ? nbMax : undefined,
     };
     const pendingsTxs = await this.fetchPendingTxs(address, params);
-    pendingsTxs.forEach((tx) => this.hydrateTx(address, tx));
+    pendingsTxs.forEach(tx => this.hydrateTx(address, tx));
     return pendingsTxs;
   }
 
@@ -180,10 +168,7 @@ class BitcoinLikeExplorer implements IExplorer {
     return response.data.data;
   }
 
-  async fetchPendingTxs(
-    address: Address,
-    params: ExplorerParams
-  ): Promise<TX[]> {
+  async fetchPendingTxs(address: Address, params: ExplorerParams): Promise<TX[]> {
     const url = `/address/${address.address}/txs/pending`;
     const client = await this.client.acquire();
     const response = await client.client.get(url, {
@@ -212,7 +197,7 @@ class BitcoinLikeExplorer implements IExplorer {
     tx.index = address.index;
     // eslint-disable-next-line no-param-reassign
     tx.address = address.address;
-    tx.inputs.forEach((input) => {
+    tx.inputs.forEach(input => {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       delete input.txinwitness;
@@ -223,7 +208,7 @@ class BitcoinLikeExplorer implements IExplorer {
       // @ts-ignore
       delete input.input_index;
     });
-    tx.outputs.forEach((output) => {
+    tx.outputs.forEach(output => {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       delete output.script_hex;
@@ -239,7 +224,7 @@ class BitcoinLikeExplorer implements IExplorer {
   async getAddressTxsSinceLastTxBlock(
     batchSize: number,
     address: Address,
-    lastTx: TX | undefined
+    lastTx: TX | undefined,
   ): Promise<TX[]> {
     const params: ExplorerParams = {
       batch_size: !this.disableBatchSize ? batchSize : undefined,
@@ -253,7 +238,7 @@ class BitcoinLikeExplorer implements IExplorer {
     const hydratedTxs: TX[] = [];
 
     // faster than mapping
-    txs.forEach((tx) => {
+    txs.forEach(tx => {
       this.hydrateTx(address, tx);
       hydratedTxs.push(tx);
     });

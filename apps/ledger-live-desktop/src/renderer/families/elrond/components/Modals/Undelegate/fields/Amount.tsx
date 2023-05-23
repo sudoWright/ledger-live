@@ -117,10 +117,10 @@ const AmountField = (props: Props) => {
     [initialAmount],
   );
   const error = errors.amount || errors.unbonding;
-  const warning: string | undefined = useMemo(() => focused && Object.values(warnings || {})[0], [
-    focused,
-    warnings,
-  ]);
+  const warning: string | undefined = useMemo(
+    () => focused && Object.values(warnings || {})[0],
+    [focused, warnings],
+  );
   return (
     <Box>
       <Label>{label}</Label>

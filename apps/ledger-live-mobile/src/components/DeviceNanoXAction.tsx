@@ -19,13 +19,7 @@ type Props = {
   error?: Error;
 };
 
-function DeviceNanoXAction({
-  action,
-  screen,
-  error,
-  width = 272,
-  wired,
-}: Props) {
+function DeviceNanoXAction({ action, screen, error, width = 272, wired }: Props) {
   const { colors } = useTheme();
   const color = error ? colors.alert : colors.live;
   const isRefusal = error && error.name.startsWith("UserRefused");
@@ -55,13 +49,7 @@ function DeviceNanoXAction({
           <Circle cx="135" cy="21" r="11.5" stroke={colors.fog} />
           <G>
             <Circle cx="25" cy="21" r="10.5" stroke={colors.darkBlue} />
-            <Circle
-              cx="25"
-              cy="21"
-              r="11.5"
-              stroke={color}
-              strokeOpacity=".2"
-            />
+            <Circle cx="25" cy="21" r="11.5" stroke={color} strokeOpacity=".2" />
           </G>
         </G>
         {/* displays usb cable */}
